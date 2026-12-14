@@ -4,8 +4,8 @@ export default {
     "id": "feed-your-dragon",
     "kind": "ad",
     "year": {
-      "he": "אפריל 1984 — הופעה מאומתת",
-      "en": "April 1984 — verified appearance"
+      "he": "אפריל 1984",
+      "en": "April 1984"
     },
     "archive": "http://dragondata.co.uk/adverts/feed%20your%20dragon.html",
     "source": "archive",
