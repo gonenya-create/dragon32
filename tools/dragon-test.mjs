@@ -4,10 +4,10 @@
 import { chromium } from 'playwright-core';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { extname, join, normalize, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = resolve(process.env.SITE_ROOT || fileURLToPath(new URL('..', import.meta.url)));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.bas': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
 function serve() {
@@ -1340,17 +1340,17 @@ if (part('home choice')) {
     await ctx.close();
   }
   for (const f of ['lab/1982/index.html', 'en/lab/1982/index.html', 'lab/1982/the-count/index.html']) {
-    const html = await readFile(new URL('../' + f, import.meta.url), 'utf8');
+    const html = await readFile(join(ROOT, f), 'utf8');
     check(f + ': its link to the app opens the app directly (#app)', /href="\/(en\/)?#app"/.test(html));
   }
   // מסך הבחירה נמצא בתוך ה-HTML עצמו (לא רק אחרי JavaScript), כדי שמנועי חיפוש יראו אותו (המנהל העליון, 9.11)
   for (const [f, lab] of [['index.html', '/lab/1982/'], ['en/index.html', '/en/lab/1982/']]) {
-    const html = await readFile(new URL('../' + f, import.meta.url), 'utf8');
+    const html = await readFile(join(ROOT, f), 'utf8');
     check(f + ': the choice screen and both choices are in the page HTML, canonical set, no noindex', html.includes('class="d32-choose"') && html.includes('href="' + lab + '"') && html.includes('d32-choose-app') && /<link rel="canonical" href="https:\/\/dragon1982\.com\/(en\/)?">/.test(html) && !/noindex/i.test(html));
   }
   // דפי התוכן מובילים לדף הבית (מסך הבחירה), לא למחשב אחד מהשניים
   for (const f of ['story/index.html', 'guides/index.html', 'en/guides/index.html', 'magazine/index.html', 'adverts/index.html', 'lessons/index.html']) {
-    const html = await readFile(new URL('../' + f, import.meta.url), 'utf8');
+    const html = await readFile(join(ROOT, f), 'utf8');
     check(f + ': "home" goes to the choice screen, no "back to the computer" left', /href="\/(en\/)?">← (לדף הבית|Home)</.test(html) && !/חזרה למחשב|Back to the computer/.test(html));
   }
 }
@@ -1795,7 +1795,7 @@ if (part('cartridge JUNGLE KING')) {
 if (part('adverts gallery')) {
   // גלריית הפרסומות של Dragon Data (גונן, 27.10): רשת כרטיסים, דף לכל פרסומת, קרדיט וקישור לארכיון, תרגום מלא רק בעברית
   console.log('\nadverts gallery');
-  const { ADVERTS } = await import('./adverts/data.mjs');
+  const { ADVERTS } = await import(pathToFileURL(join(ROOT, 'tools/adverts/data.mjs')).href);
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   p.on('pageerror', e => pageErrors.push(e.message));
   // /_vercel/ (ספירת הביקורים) קיים רק ב-Vercel, לא בשרת הבדיקה המקומי
@@ -1831,6 +1831,12 @@ if (part('adverts gallery')) {
   await p.close();
 }
 
+if (part('pool')) {
+  console.log('\npool');
+  const { testPool } = await import('./pool/test.mjs');
+  await testPool(ROOT, check);
+}
+
 if (part('lessons and magazine')) {
   console.log('\nlessons and magazine');
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -1860,7 +1866,11 @@ if (part('lessons and magazine')) {
   const typed = await p.waitForFunction(() => /\nRUN(\n|$)/.test(document.querySelector('#lesson-computer .d32-out').textContent), null, { timeout: 150000 }).then(() => true, () => false);
   await p.waitForTimeout(5000);
   check('/lessons/#30: "type it all and RUN" types DRAGFLY and it runs without an error', typed && await p.evaluate(() => !/ERROR/.test(document.querySelector('#lesson-computer .d32-out').textContent)));
-  for (const path of ['/magazine/', '/magazine/du01/', '/magazine/du02/', '/magazine/du03/', '/magazine/du04/', '/magazine/du05/', '/magazine/du06/', '/magazine/du07/', '/magazine/du08/', '/en/magazine/', '/en/magazine/du01/', '/en/magazine/du02/', '/en/magazine/du03/', '/en/magazine/du04/', '/en/magazine/du05/', '/en/magazine/du06/', '/en/magazine/du07/', '/en/magazine/du08/']) {
+  const magazinePaths = ['/magazine/', '/magazine/du01/', '/magazine/du02/', '/magazine/du03/', '/magazine/du04/', '/magazine/du05/', '/magazine/du06/', '/magazine/du07/', '/magazine/du08/', '/en/magazine/', '/en/magazine/du01/', '/en/magazine/du02/', '/en/magazine/du03/', '/en/magazine/du04/', '/en/magazine/du05/', '/en/magazine/du06/', '/en/magazine/du07/', '/en/magazine/du08/'];
+  // רשימת הגיליונות נקראת מהעותק הנבדק, כולל גיליונות שהשתחררו בתצוגה.
+  const source = await readFile(join(ROOT, 'tools/dragon-test.mjs'), 'utf8');
+  const paths = process.env.SITE_ROOT ? [...source.match(/const magazinePaths = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]) : magazinePaths;
+  for (const path of paths) {
     const r = await p.goto(new URL(path, PAGE).href);
     check(`${path} loads`, r.ok() && /archive\.org|Dragon User/.test(await p.content()));
   }

@@ -105,3 +105,7 @@
   - **בסוף כל בדיקה מוודאים** שלא נשאר Chrome נסתר: `ps -axo pid,command | grep "Google Chrome.app/Contents/MacOS/Google Chrome" | grep headless`.
 - **צילומי מסך וקבצים זמניים:** רק ב-scratchpad, לא בריפו.
 - **Codex:** לביקורת ולמחקר, במצב קריאה בלבד: `codex exec -s read-only "<משימה>" < /dev/null`. מעבירים לו עבודה רק באישור גונן.
+
+## מאגר תוכן שבועי
+
+התיקייה `pool/` שומרת מלאי מוכן של גיליונות ופריטי גלריה, בעברית ובאנגלית. היא נשמרת ב־Git ומוחרגת מפרסום ב־Vercel. התור הוא `pool/queue.json`; בכל שבוע מריצים `node tools/pool/status.mjs`, בודקים `node tools/pool/release.mjs --dry`, ואז משחררים שורה אחת באמצעות `node tools/pool/release.mjs`. היומן נכתב בנפרד בכל שבוע. אחרי בדיקות ושמירה מקומית, **מזג אחד בשבוע מגונן** מפרסם את התוכן. אין פרסום אוטומטי לפי תאריך. לבדיקת כל המלאי בעותק נפרד: `node tools/pool/preview.mjs <outdir>`. פירוט ב־`pool/README.md`.
