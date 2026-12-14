@@ -43,9 +43,16 @@ function validateEntry(entry, id) {
   ensure(Array.isArray(entry.he.translation) && entry.he.translation.every(s => typeof s === 'string'), 'תרגום חסר');
 }
 
-export async function release(root, dry = false) {
+export async function release(root, dry = false, due = false) {
   const queue = queueAt(root); const row = queue.find(r => r.released === null);
   if (!row) { console.log('אין שורה ממתינה לשחרור.'); return; }
+  const now = new Date();
+  const jerusalem = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const parts = Object.fromEntries(jerusalem.formatToParts(now).map(p => [p.type, p.value]));
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
+  // מוסיפים יום לתאריך האזרחי, בלי תלות באזור הזמן של השרת או במעבר שעון.
+  const tomorrow = new Date(Date.parse(`${today}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+  if (due && row.week > tomorrow) { console.log(`אין שורה שמועד שחרורה הגיע. השבוע הבא בתור: ${row.week} (היום בירושלים: ${today}).`); return; }
   const temp = mkdtempSync(join(tmpdir(), 'd32-pool-release-'));
   const readAt = p => read(join(temp, p));
   const put = (p, body) => { mkdirSync(dirname(join(temp, p)), { recursive: true }); writeFileSync(join(temp, p), body); };
@@ -110,12 +117,16 @@ export async function release(root, dry = false) {
         put(target, bytes);
       }
       execFileSync(process.execPath, [join(temp, 'tools/adverts/build.mjs')], { encoding: 'utf8', stdio: 'pipe' });
-      for (const prefix of ['', 'en/']) sitemap = mapURL(sitemap, `${prefix}adverts`, id);
+      for (const [lang, prefix] of [['he', ''], ['en', 'en/']]) {
+        const html = readAt(`${prefix}adverts/${id}/index.html`);
+        ensure(html.trim() && /<!doctype html>/i.test(html) && html.includes(`<html lang="${lang}"`), `דף גלריה שנבנה אינו תקין: ${lang}`);
+        sitemap = mapURL(sitemap, `${prefix}adverts`, id);
+      }
       removed.push(dir);
     }
     put('sitemap.xml', sitemap);
-    // היום המקומי של המחשב, ולא תאריך UTC שעלול להיות אתמול.
-    const now = new Date(); row.released = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    // במצב האוטומטי שומרים תאריך ירושלים; מצב ידני שומר את ההתנהגות המקומית הקיימת.
+    row.released = due ? today : `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     put('pool/queue.json', JSON.stringify(queue, null, 2) + '\n');
     for (const dir of removed) rmSync(join(temp, dir), { recursive: true });
     const before = new Set(areas.flatMap(area => files(root, area)));
@@ -124,7 +135,10 @@ export async function release(root, dry = false) {
     for (const path of new Set([...before, ...after])) {
       const original = existsSync(join(root, path)) ? readFileSync(join(root, path)) : null;
       const updated = after.has(path) ? readFileSync(join(temp, path)) : null;
-      if (original === null || updated === null || !original.equals(updated)) changes.push({ path, original, updated });
+      if (original === null || updated === null || !original.equals(updated)) {
+        if (updated !== null && path.endsWith('.html')) ensure(updated.toString('utf8').trim(), `דף לפרסום ריק: ${path}`);
+        changes.push({ path, original, updated });
+      }
     }
     // בודקים גם את תיקיית התמונות, שלא נכללה בהעתקה הזמנית.
     if (row.advert) files(root, 'assets/scans/img');
@@ -151,7 +165,7 @@ export async function release(root, dry = false) {
       }
     }
     const { issues, items } = stock(temp, queue);
-    console.log(`${dry ? 'לא שונה דבר. לאחר השחרור יישארו' : 'השחרור הוכן מקומית. נשארו'}: ${issues} גיליונות, ${items} פריטי גלריה. הפרסום באתר דורש מיזוג של גונן.`);
+    console.log(`${dry ? 'לא שונה דבר. לאחר השחרור יישארו' : 'השחרור הוכן מקומית. נשארו'}: ${issues} גיליונות, ${items} פריטי גלריה. הפרסום באתר מתבצע כשהשינויים מגיעים ל־main.`);
   } finally { rmSync(temp, { recursive: true, force: true }); }
 }
-try { const { root, dry } = options(process.argv.slice(2), true); await release(root, dry); } catch (e) { cliError(e); }
+try { const { root, dry, due } = options(process.argv.slice(2), true, true); await release(root, dry, due); } catch (e) { cliError(e); }

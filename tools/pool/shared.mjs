@@ -8,14 +8,15 @@ export const ensure = (ok, message) => { if (!ok) throw new Error(message); };
 export const read = file => readFileSync(file, 'utf8');
 export const idOK = id => typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
 export const issueOK = id => typeof id === 'string' && /^du\d{2,}$/.test(id);
-export function options(args, dryAllowed = false) {
-  let root = ROOT, dry = false;
+export function options(args, dryAllowed = false, dueAllowed = false) {
+  let root = ROOT, dry = false, due = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--root' && args[i + 1] && !args[i + 1].startsWith('--')) root = resolve(args[++i]);
     else if (args[i] === '--dry' && dryAllowed) dry = true;
+    else if (args[i] === '--due' && dueAllowed) due = true;
     else throw new Error(`אפשרות לא מוכרת או חסרה: ${args[i]}`);
   }
-  return { root: realpathSync(root), dry };
+  return { root: realpathSync(root), dry, due };
 }
 export function queueAt(root) {
   const queue = JSON.parse(read(join(root, 'pool/queue.json')));
