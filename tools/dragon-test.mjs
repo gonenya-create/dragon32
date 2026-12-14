@@ -1460,6 +1460,38 @@ if (part('real dragon code')) {
 
 // בודקים מהקהילה (גונן, 10.11): כפתור "בדקתם?" בכל דף משחק, טופס, "נבדק על ידי", דף התודה ודף הקריאה הפרטי.
 // ה-API מדומה כאן (route): הבדיקה לא צריכה מאגר נתונים
+if (part('app typing')) {
+  // באפליקציה, כשתוכנית גרפית רצה: הקלדה בחיפוש הפקודות ובהדבקת תוכנית נשארת בתיבה (14.12)
+  console.log('app typing');
+  const p = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  p.on('pageerror', e => pageErrors.push(e.message));
+  await p.goto(base.replace(/\/$/, '') + '/#app');
+  await p.waitForSelector('#dragon-room.is-ready');
+  await p.evaluate(() => document.querySelector('#dragon-room').d32.powerOn()); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#dragon-room').d32.typeLines(['10 PMODE 4,1:PCLS:SCREEN 1,1', '20 GOTO 20', 'RUN']));
+  await p.waitForFunction(() => document.querySelector('#dragon-room').classList.contains('is-gfx'), null, { timeout: 8000 });
+  await p.getByRole('button', { name: 'ארגז כלים' }).click(); await p.waitForTimeout(300);
+  await toTab(p, 'commands');
+  await p.click('.d32-cmds-search input'); await p.keyboard.type('circle', { delay: 25 });
+  check('app: while a graphics program runs, typing in the command search stays in the box', await p.inputValue('.d32-cmds-search input') === 'circle', await p.inputValue('.d32-cmds-search input'));
+  check('app: the graphics program is still running', await p.evaluate(() => document.querySelector('#dragon-room').classList.contains('is-gfx')));
+  await p.close();
+  // והפוך: כשהסמן נשאר בשורת ההקלדה של המחשב עצמו, המקשים עדיין מגיעים לתוכנית הגרפית (INKEY$)
+  const q = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  q.on('pageerror', e => pageErrors.push(e.message));
+  await q.goto(base.replace(/\/$/, '') + '/#app');
+  await q.waitForSelector('#dragon-room.is-ready');
+  await q.evaluate(() => document.querySelector('#dragon-room').d32.powerOn()); await q.waitForTimeout(800);
+  // כמו משתמש: מקלידים את התוכנית ואת RUN בשורת ההקלדה, ואז לוחצים על מקש
+  await q.click('#dragon-room .d32-input');
+  for (const l of ['10 PMODE 4,1:PCLS:SCREEN 1,1', '20 A$=INKEY$:IF A$="" THEN 20', '30 CLS:PRINT "GOT ";A$', 'RUN']) { await q.keyboard.type(l, { delay: 5 }); await q.keyboard.press('Enter'); }
+  await q.waitForFunction(() => document.querySelector('#dragon-room').classList.contains('is-gfx'), null, { timeout: 8000 });
+  await q.keyboard.press('k');
+  await q.waitForFunction(() => /GOT K/.test(document.querySelector('#dragon-room .d32-out').textContent), null, { timeout: 5000 }).catch(() => {});
+  check('app: after typing RUN in the typing line, the graphics program gets the keys (INKEY$)', /GOT K/.test(await q.locator('#dragon-room .d32-out').textContent()));
+  await q.close();
+}
+
 if (part('testers')) {
   console.log('testers');
   const root = base.replace(/\/$/, '');

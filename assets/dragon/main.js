@@ -268,6 +268,9 @@ function mount(root) {
 
   const ARROWS = { ArrowUp: '^', ArrowDown: '\n', ArrowLeft: '\b', ArrowRight: '\t' };
   function gfxKey(e) {
+    // הקלדה בתיבה (חיפוש פקודה, הדבקת תוכנית, שאלה לעוזר) נשארת בתיבה, גם כשתוכנית גרפית רצה (14.12)
+    // (שורת ההקלדה של המחשב עצמו לא נחשבת: היא מוסתרת במסך הגרפי, ולפעמים נשארת עם הסמן)
+    const t = e.target; if (t && t !== input && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (e.key === 'Escape') { e.preventDefault(); userBreak(); return; }
     if ((e.key.length === 1 || ARROWS[e.key]) && machine.key(ARROWS[e.key] || e.key.toUpperCase())) e.preventDefault();
   }

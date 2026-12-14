@@ -116,6 +116,9 @@ export function createCartRunner(root, sound, { onEject, onScores }) {
   };
 
   function onKey(e, isDown) {
+    // הקלדה בתיבה נשארת בתיבה, גם כשמשחק מחסנית רץ (14.12)
+    // (שורת ההקלדה של המחשב, d32-input, לא נחשבת: לפעמים הסמן נשאר בה כשהמשחק מתחיל)
+    const t = e.target; if (t && !t.classList?.contains('d32-input') && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (isDown && overlay && e.key.length === 1 && /[a-z0-9]/i.test(e.key) && overlay.key(e.key)) { e.preventDefault(); return; }
     const k = KEYS[e.key] || KEYS[e.key.toLowerCase && e.key.toLowerCase()];
     if (e.key === 'Escape' && isDown) { e.preventDefault(); stop(); onEject(); return; }
