@@ -6,6 +6,14 @@
   const T = (he, en) => EN ? en : he;
   const MAX = { device: 80, note: 1000, name: 40, contact: 80 };
 
+  // הקלדה בטופס נשארת בטופס (14.12, דיווח מ-Windows 10 עם Brave, וגם ב-Chrome): המכונה (XRoar) מקשיבה למקלדת
+  // על כל החלון, ובולעת את האותיות גם כשהסמן בתוך שדה. הקובץ הזה נטען לפני xroar.js, ולכן המאזין כאן רץ ראשון:
+  // כשמקלידים בשדה טקסט, האירוע לא ממשיך למכונה ולמאזינים האחרים, והדפדפן כותב את האות בשדה כרגיל. Esc עדיין סוגר את הטופס
+  const editable = t => t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+  for (const type of ['keydown', 'keypress', 'keyup']) {
+    window.addEventListener(type, e => { if (editable(e.target)) e.stopImmediatePropagation(); }, true);
+  }
+
   // המכשיר והדפדפן, לפי מה שהדפדפן מספר על עצמו (אפשר לתקן ביד)
   function detect() {
     const ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;

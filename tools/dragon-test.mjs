@@ -1488,6 +1488,9 @@ if (part('testers')) {
   await p.click('.tst-send');
   check('the result is required: sending without one shows a simple message and sends nothing', /בחרו אחת משלוש/.test(await p.locator('.tst-err').textContent()) && posts.length === 0);
   await p.locator('.tst-res label', { hasText: 'עבד חלקית' }).click();
+  await p.waitForFunction(() => window.d32Ready, null, { timeout: 60000 });
+  await p.click('#tst-note'); await p.keyboard.type('Ab 1', { delay: 40 });
+  check('typing with the real keyboard goes into the form, not into the running machine (Brave/Chrome, 14.12)', await p.inputValue('#tst-note') === 'Ab 1', await p.inputValue('#tst-note'));
   await p.fill('#tst-note', 'x'.repeat(1200));
   await p.check('#tst-show');
   await p.click('.tst-send');
