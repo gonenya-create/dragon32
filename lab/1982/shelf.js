@@ -1558,7 +1558,7 @@
     seasearch: ['כשמופיע OK מקלידים {EXEC}. מסך הפתיחה מצטייר לאט: מחכים לו, לוחצים מקש ואחר כך [ENTER].', 'When OK appears type {EXEC}. The title screen draws slowly: wait for it, press a key, then [ENTER].'],
     trekboer: ['המשחק מתחיל לבד בסוף הטעינה. במסך הפתיחה לוחצים מקש.', 'The game starts by itself when loading ends. On the title screen press a key.'],
     vortex: ['המשחק מתחיל לבד בסוף הטעינה. במסך של Mark Data Products לוחצים מקש.', 'The game starts by itself when loading ends. On the Mark Data Products screen press a key.'],
-    digit: ['הטעינה לוקחת כשתי דקות. כשמופיע OK מקלידים {EXEC}. במסך הפתיחה לוחצים על כפתור הג\'ויסטיק, [רווח].', 'Loading takes about two minutes. When OK appears type {EXEC}. On the title screen press the joystick button, [Space].'],
+    digit: ['עד שמופיע OK כתוב על המסך רק F DIGIT. זה בסדר: הטעינה עוד רצה. במסך הפתיחה לוחצים על כפתור הג\'ויסטיק, [רווח].', 'Until OK appears the screen shows only F DIGIT. That is fine: it is still loading. On the title screen press the joystick button, [Space].'],
     brickout: ['כשמופיע OK מקלידים {EXEC}. במסך הפתיחה לוחצים על מספר, 0 עד 9, או על הכפתור.', 'When OK appears type {EXEC}. On the title screen press a number, 0 to 9, or the button.'],
     snaker: ['כשמופיע OK מקלידים {RUN}. כשהמנגינה נגמרת לוחצים [ENTER].', 'When OK appears type {RUN}. When the tune ends press [ENTER].'],
     daggorath: ['אחרי מסך הפתיחה, עם הקוסם, מופיע מסך המשחק. מתחילים להקליד פקודות, למשל {EXAMINE}.', 'After the opening screen with the wizard, the game screen appears. Start typing commands, for example {EXAMINE}.'],
