@@ -6,7 +6,8 @@ import { neon } from '@neondatabase/serverless';
 import { timingSafeEqual } from 'node:crypto';
 import { SLUGS } from './_games.js';
 
-const sql = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
+const DB_URL = String(process.env.DATABASE_URL ?? '').replace(/\s+/g, '');   // נקי מרווחים ונבדק לפני השימוש (23.12)
+const sql = /^postgres(ql)?:\/\/[\x21-\x7e]+$/.test(DB_URL) ? neon(DB_URL) : null;
 const ALLOWED_ORIGINS = [process.env.VERCEL_PROJECT_PRODUCTION_URL, 'dragon1982.com', 'www.dragon1982.com', 'dragon32.vercel.app'].filter(Boolean).map(h => 'https://' + h);
 const RESULTS = ['ok', 'partly', 'no'];
 const PER_HOUR = 10;          // דיווחים לשעה מכל כתובת
@@ -106,7 +107,7 @@ export default async function handler(req, res) {
     await sql`insert into reports (game, device, result, note, name, show_name, contact) values (${game}, ${device}, ${result}, ${note}, ${name}, ${show}, ${contact})`;
     res.status(200).json({ ok: true });
   } catch (e) {
-    console.error('report', e && e.message);   // רק הודעת השגיאה של המאגר, בלי תוכן הדיווח
+    console.error('report', e?.code ?? '', e?.name ?? 'Error');   // רק סוג השגיאה, בלי הטקסט שלה ובלי תוכן הדיווח
     res.status(500).json({ error: 'fail' });
   }
 }

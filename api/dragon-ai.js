@@ -11,7 +11,13 @@ const PER_IP_PER_HOUR = 20;
 // תקרה יומית לכל האתר יחד (כל הגולשים): שומרת על התקציב גם ביום עם הרבה מבקרים. אפשר לשנות ב-Vercel עם AI_DAILY_MAX.
 // בערך 2 סנט לשאלה, אז 150 שאלות הן בערך 3 דולר ביום לכל היותר. המונה נשמר במסד הנתונים של היכל התהילה.
 const DAILY_MAX = Number(process.env.AI_DAILY_MAX) || 150;
-const sql = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
+// מפתחות מ-Vercel: מנקים רווחים וירידות שורה, ובודקים לפני השימוש. מפתח פגום בכותרת גורם לשגיאה שהטקסט שלה כולל את המפתח,
+// ולכן ביומן נרשמים רק סוג השגיאה והסטטוס, אף פעם לא הטקסט שלה (בדיקת אבטחה, 23.12)
+const cleanEnv = v => String(v ?? '').replace(/\s+/g, '');
+const logErr = (where, e) => console.error(where, e?.status ?? '', e?.code ?? '', e?.name ?? 'Error');
+const DB_URL = cleanEnv(process.env.DATABASE_URL);
+const sql = /^postgres(ql)?:\/\/[\x21-\x7e]+$/.test(DB_URL) ? neon(DB_URL) : null;
+if (DB_URL && !sql) console.error('database url malformed');
 let tableReady = false;
 
 // מוסיף 1 למונה של היום (לפי שעון ישראל) ומחזיר אם עוד מותר לשאול. אם המסד לא זמין, לא חוסמים.
@@ -22,7 +28,7 @@ async function underDailyCap() {
     const rows = await sql`insert into ai_usage (day, n) values ((now() at time zone 'Asia/Jerusalem')::date, 1)
       on conflict (day) do update set n = ai_usage.n + 1 returning n`;
     return rows[0].n <= DAILY_MAX;
-  } catch (error) { console.error('ai_usage', error.message); return true; }
+  } catch (error) { logErr('ai_usage', error); return true; }
 }
 // הכתובות שמותר להן לשאול את העוזר: הכתובת הראשית של הפרויקט (Vercel נותן אותה ב-VERCEL_PROJECT_PRODUCTION_URL,
 // וכשיחובר דומיין משלנו היא הופכת אליו), וכתובות הניסיון של הפרויקט
@@ -65,7 +71,9 @@ const SCHEMA = {
   additionalProperties: false
 };
 
-const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
+const API_KEY = cleanEnv(process.env.ANTHROPIC_API_KEY);
+const client = /^[\x21-\x7e]+$/.test(API_KEY) ? new Anthropic({ apiKey: API_KEY }) : null;
+if (API_KEY && !client) console.error('anthropic key malformed');
 const hits = new Map();   // כתובת IP → זמני השאלות בשעה האחרונה (לכל מופע של הפונקציה בנפרד)
 
 const clip = (v, n) => String(v ?? '').slice(0, n);
@@ -116,8 +124,8 @@ export default async function handler(req, res) {
   } catch (error) {
     // כשהתקרה החודשית נגמרת, Anthropic מחזירה שגיאה, והעוזר "נח" עד החודש הבא
     if (error instanceof Anthropic.RateLimitError) { res.status(429).json({ error: 'busy' }); return; }
-    if (error instanceof Anthropic.APIError) { console.error('anthropic', error.status, error.message); res.status(503).json({ error: 'off' }); return; }
-    console.error(error);
+    if (error instanceof Anthropic.APIError) { logErr('anthropic', error); res.status(503).json({ error: 'off' }); return; }
+    logErr('fail', error);
     res.status(500).json({ error: 'fail' });
   }
 }

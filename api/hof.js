@@ -3,7 +3,8 @@
 // נשמרים רק: משחק, 3 אותיות, ניקוד ותאריך. בלי כתובת IP ובלי שום פרט אישי.
 import { neon } from '@neondatabase/serverless';
 
-const sql = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
+const DB_URL = String(process.env.DATABASE_URL ?? '').replace(/\s+/g, '');   // נקי מרווחים ונבדק לפני השימוש (23.12)
+const sql = /^postgres(ql)?:\/\/[\x21-\x7e]+$/.test(DB_URL) ? neon(DB_URL) : null;
 
 const ALLOWED_ORIGINS = [process.env.VERCEL_PROJECT_PRODUCTION_URL, 'dragon1982.com', 'www.dragon1982.com', 'dragon32.vercel.app'].filter(Boolean).map(h => 'https://' + h);
 // התקרה לכל משחק: ניקוד מעל זה לא אמיתי (נדיב מאוד ביחס למה שאפשר להשיג)
@@ -62,7 +63,7 @@ export default async function handler(req, res) {
     const [{ above }] = await sql`select count(*)::int as above from hof where game = ${game} and score > ${score}`;
     res.status(200).json({ rank: above + 1, tables: await tables(game) });
   } catch (e) {
-    console.error('hof', e && e.message);
+    console.error('hof', e?.code ?? '', e?.name ?? 'Error');
     res.status(500).json({ error: 'fail' });
   }
 }
