@@ -1,6 +1,26 @@
 [
-  { "week": "2026-12-24", "magazine": "du09", "advert": "dixons-christmas", "released": null },
-  { "week": "2026-12-31", "magazine": "du10", "advert": "tano-hardware-november-1983", "released": null },
-  { "week": "2027-01-07", "magazine": "du11", "advert": "feed-your-dragon", "released": null },
-  { "week": "2027-01-14", "magazine": "du12", "advert": "gec-dragon-fifteen-uses", "released": null }
+  {
+    "week": "2026-12-24",
+    "magazine": "du09",
+    "advert": "dixons-christmas",
+    "released": "2026-12-23"
+  },
+  {
+    "week": "2026-12-31",
+    "magazine": "du10",
+    "advert": "tano-hardware-november-1983",
+    "released": null
+  },
+  {
+    "week": "2027-01-07",
+    "magazine": "du11",
+    "advert": "feed-your-dragon",
+    "released": null
+  },
+  {
+    "week": "2027-01-14",
+    "magazine": "du12",
+    "advert": "gec-dragon-fifteen-uses",
+    "released": null
+  }
 ]

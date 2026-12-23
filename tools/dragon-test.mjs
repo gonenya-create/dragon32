@@ -1866,7 +1866,7 @@ if (part('lessons and magazine')) {
   const typed = await p.waitForFunction(() => /\nRUN(\n|$)/.test(document.querySelector('#lesson-computer .d32-out').textContent), null, { timeout: 150000 }).then(() => true, () => false);
   await p.waitForTimeout(5000);
   check('/lessons/#30: "type it all and RUN" types DRAGFLY and it runs without an error', typed && await p.evaluate(() => !/ERROR/.test(document.querySelector('#lesson-computer .d32-out').textContent)));
-  const magazinePaths = ['/magazine/', '/magazine/du01/', '/magazine/du02/', '/magazine/du03/', '/magazine/du04/', '/magazine/du05/', '/magazine/du06/', '/magazine/du07/', '/magazine/du08/', '/en/magazine/', '/en/magazine/du01/', '/en/magazine/du02/', '/en/magazine/du03/', '/en/magazine/du04/', '/en/magazine/du05/', '/en/magazine/du06/', '/en/magazine/du07/', '/en/magazine/du08/'];
+  const magazinePaths = ['/magazine/', '/magazine/du01/', '/magazine/du02/', '/magazine/du03/', '/magazine/du04/', '/magazine/du05/', '/magazine/du06/', '/magazine/du07/', '/magazine/du08/', '/magazine/du09/', '/en/magazine/', '/en/magazine/du01/', '/en/magazine/du02/', '/en/magazine/du03/', '/en/magazine/du04/', '/en/magazine/du05/', '/en/magazine/du06/', '/en/magazine/du07/', '/en/magazine/du08/', '/en/magazine/du09/'];
   // רשימת הגיליונות נקראת מהעותק הנבדק, כולל גיליונות שהשתחררו בתצוגה.
   const source = await readFile(join(ROOT, 'tools/dragon-test.mjs'), 'utf8');
   const paths = process.env.SITE_ROOT ? [...source.match(/const magazinePaths = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]) : magazinePaths;
