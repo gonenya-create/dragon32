@@ -52,7 +52,16 @@ const blocked = [];
 blocker.on('request-blocked', r => blocked.push(r.url));
 
 // דפי הגלריה, ודפים עם קישור לגלריה (הקישור עצמו לא אמור להיעלם)
-const GALLERY = ['/adverts/', '/en/adverts/', ...ADVERTS.flatMap(a => [`/adverts/${a.id}/`, `/en/adverts/${a.id}/`])];
+// גם תיקי החקירה במשחקים: אותם כללי שמות ותמונות כמו בגלריה.
+const catalogSource = await readFile(join(ROOT, 'lab/1982/games.js'), 'utf8');
+const catalog = JSON.parse(catalogSource.slice(catalogSource.indexOf('{'), catalogSource.lastIndexOf('}') + 1));
+const CASE_FILES = Object.values(catalog.games).filter(g => g.case).flatMap(g => [`/lab/1982/${g.slug}/`, `/en/lab/1982/${g.slug}/`]);
+async function openCase(page, path) {
+  if (!CASE_FILES.includes(path)) return;
+  await page.locator('.case-pages').waitFor({ state: 'attached' });
+  await page.getByRole('tab', { name: /תיק החקירה|The case file/ }).click();
+}
+const GALLERY = ['/adverts/', '/en/adverts/', ...ADVERTS.flatMap(a => [`/adverts/${a.id}/`, `/en/adverts/${a.id}/`]), ...CASE_FILES];
 const LINKS = ['/', '/en/', '/magazine/', '/en/magazine/', '/dragon-history/', '/en/dragon-history/'];
 
 // מה נראה בדף: כל אלמנט עם גודל, וכל תמונה (נטענה או לא)
@@ -64,7 +73,8 @@ const snapshot = () => {
       seen.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''));
     }
   }
-  const imgs = [...document.images].map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
+  // חלון ההקלדה במכונה כולל img ריק ומוסתר עד שבוחרים גיליון; הוא אינו קובץ שנכשל בטעינה.
+  const imgs = [...document.images].filter(i => i.getAttribute('src')).map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
   const advertLinks = [...document.querySelectorAll('a[href*="/adverts/"]')].filter(a => a.getBoundingClientRect().height > 0).length;
   return { seen, imgs, advertLinks };
 };
@@ -76,6 +86,7 @@ console.log(`adblock check: ${base} (${LISTS.length} lists)`);
 for (const path of [...GALLERY, ...LINKS]) {
   const plain = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await plain.goto(base + path, { waitUntil: 'networkidle', timeout: 60000 });
+  await openCase(plain, path);
   await plain.evaluate(() => Promise.all([...document.images].map(i => i.loading === 'lazy' ? (i.loading = 'eager', i.decode().catch(() => {})) : null)));
   const a = await plain.evaluate(snapshot);
   await plain.close();
@@ -84,6 +95,7 @@ for (const path of [...GALLERY, ...LINKS]) {
   await blocker.enableBlockingInPage(page);
   blocked.length = 0;
   await page.goto(base + path, { waitUntil: 'networkidle', timeout: 60000 });
+  await openCase(page, path);
   await page.evaluate(() => Promise.all([...document.images].map(i => i.loading === 'lazy' ? (i.loading = 'eager', i.decode().catch(() => {})) : null)));
   await page.waitForTimeout(300);   // החוסם מוסיף את כללי ההסתרה רגע אחרי הטעינה
   const b = await page.evaluate(snapshot);

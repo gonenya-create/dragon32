@@ -21,6 +21,9 @@
 8. כל הבדיקות עוברות, ואז "מזג".
 
 ## עכשיו
+
+**28.12.2026, בענף `d32/salamander` (טרם מוזג):** ארבע קלטות של Salamander Software — Dragon Trek, Golf, Franklin’s Tomb ו-Fishy Business — עם הוראות בשתי השפות ותיקי החקירה המאוירים של שתי ההרפתקאות. רשות במייל מ-Lucy Parker, ממייסדות החברה, 16.11.2026; פירוט ב-[PERMISSIONS.md](PERMISSIONS.md).
+
 **היעדים של גונן (3.11, נכתבו במחברת שלו: "אלה היעדים שלנו"):**
 - **תוכנות, אחת מכל קטגוריה:** (1) מעבד תמלילים: Telewriter. (2) מוזיקה: Synther 7. (3) ציור וגרפיקה: Picture Maker. (4) לימוד: Logo. (5) בית ומשרד: Family Budget. (6) כלים למתכנתים: DREAM.
 - **משחקים, לפי הסדר:** (1) ~~Cave Hunter~~ (3.11). (2) ~~Buzzard Bait~~ (3.11). (3) Junior's Revenge. (4) Lunar Rover Patrol. (5) Airball.

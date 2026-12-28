@@ -61,6 +61,16 @@ window.D32_GAMES = {
       ]
     },
     {
+      "key": "salamander",
+      "he": "Salamander Software",
+      "en": "Salamander Software",
+      "years": "1982–83",
+      "note": [
+        "⁨Salamander Software⁩ מברייטון החלה למכור משחקים ל-⁨Dragon⁩ בספטמבר 1982. ⁨Pete Neale⁩, ממייסדי החברה, קנה ⁨Dragon⁩, לא מצא לו תוכנות, והתחיל לכתוב בעצמו. כאן באישורה של ⁨Lucy Parker⁩, ממייסדות החברה, במייל מ-16.11.2026. לזכרו של ⁨Pete Neale⁩, שנפטר ב-2025.",
+        "Salamander Software of Brighton began selling Dragon games in September 1982. Pete Neale, one of its founders, bought a Dragon, found no software for it and began writing his own. Here with permission from co-founder Lucy Parker, by email on 16.11.2026. In memory of Pete Neale, who died in 2025."
+      ]
+    },
+    {
       "key": "harry",
       "he": "המשחקים של Harry Whitehouse",
       "en": "Harry Whitehouse's games",
@@ -3037,6 +3047,242 @@ window.D32_GAMES = {
         0,
         0,
         256
+      ]
+    },
+    "dtrek": {
+      "slug": "dragon-trek",
+      "drawer": "salamander",
+      "year": "1982",
+      "tag": [
+        "אסטרטגיה בחלל",
+        "space strategy"
+      ],
+      "players": [
+        "שחקן אחד",
+        "1 player"
+      ],
+      "about": {
+        "he": [
+          "משחק אסטרטגיה בחלל בזמן אמת: מפנים את הגלקסיה מפולשים. מטיסים חללית בג׳ויסטיק הימני, ומפעילים סריקות, מגינים ונשק במקלדת. ⁨Salamander Software⁩ הוציאה אותו ב-1982.",
+          "הקלטת המקורית מארכיון ⁨World of Dragon⁩, בלי שינוי. כאן באישורה של ⁨Lucy Parker⁩, ממייסדות ⁨Salamander Software⁩, במייל מ-16.11.2026."
+        ],
+        "en": [
+          "A real-time space strategy game: clear the galaxy of invaders. Fly a ship with the right joystick and use the keyboard for scans, shields and weapons. Published by Salamander Software in 1982.",
+          "The original tape from the World of Dragon archive, unchanged. Here with permission from Salamander Software co-founder Lucy Parker, by email on 16.11.2026."
+        ]
+      },
+      "icon": [
+        100,
+        60,
+        70
+      ],
+      "load": [
+        "כשתי דקות ורבע",
+        "about two and a quarter minutes"
+      ]
+    },
+    "sgolf": {
+      "slug": "golf",
+      "drawer": "salamander",
+      "year": "1982",
+      "tag": [
+        "גולף",
+        "golf"
+      ],
+      "players": [
+        "שחקן אחד או שניים",
+        "1 or 2 players"
+      ],
+      "about": {
+        "he": [
+          "גולף לשחקן אחד או לשניים, ב-9 או ב-18 גומות. מכוונים, בוחרים מחבט ועוצמה, ומתחשבים ברוח ובשיפוע. ⁨Salamander Software⁩ הוציאה אותו ב-1982; שם המחבר אינו מצוין.",
+          "הקלטת המקורית מארכיון ⁨World of Dragon⁩, בלי שינוי. כאן באישורה של ⁨Lucy Parker⁩, ממייסדות ⁨Salamander Software⁩, במייל מ-16.11.2026."
+        ],
+        "en": [
+          "Golf for one or two players over 9 or 18 holes. Aim, choose a club and strength, and allow for wind and slope. Published by Salamander Software in 1982; no author is named.",
+          "The original tape from the World of Dragon archive, unchanged. Here with permission from Salamander Software co-founder Lucy Parker, by email on 16.11.2026."
+        ]
+      },
+      "icon": [
+        100,
+        60,
+        70
+      ],
+      "load": [
+        "כשתי דקות",
+        "about two minutes"
+      ]
+    },
+    "ftomb": {
+      "slug": "franklins-tomb",
+      "drawer": "salamander",
+      "year": "1983",
+      "tag": [
+        "הרפתקת מילים",
+        "text adventure"
+      ],
+      "players": [
+        "שחקן אחד",
+        "1 player"
+      ],
+      "about": {
+        "he": [
+          "הרפתקת מילים מאת ⁨Faint-hearted Franklin⁩, שיצאה ב-⁨Salamander Software⁩ ב-1983. זהו שם עט; השם האמיתי אינו ידוע לנו. ההרפתקה הראשונה בסדרת ⁨Dan Diamond⁩: מתחילים בחדר עגול עם לפידים, דלת גדולה ונר.",
+          "הקלטת המקורית מארכיון ⁨World of Dragon⁩, בלי שינוי. דפי האיורים מהחוברת המקורית נמצאים בלשונית ״תיק החקירה״. כאן באישורה של ⁨Lucy Parker⁩, ממייסדות ⁨Salamander Software⁩, במייל מ-16.11.2026."
+        ],
+        "en": [
+          "A text adventure by Faint-hearted Franklin, published by Salamander Software in 1983. This is a pseudonym; the real name is unknown to us. The first Dan Diamond adventure: you begin in a circular room with torches, a large door and a candle.",
+          "The original tape from the World of Dragon archive, unchanged. Illustrations from the original booklet are in The case file tab. Here with permission from Salamander Software co-founder Lucy Parker, by email on 16.11.2026."
+        ]
+      },
+      "icon": [
+        100,
+        60,
+        70
+      ],
+      "case": [
+        {
+          "src": "/lab/1982/case/ftomb/p-06.webp",
+          "caption": "The Bathroom / The Cells"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-07.webp",
+          "caption": "The Stairway / The Aquarium"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-08.webp",
+          "caption": "The Wine Cellar / The Pedestal / Franklin and the All-Stars"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-09.webp",
+          "caption": "The Juke Box / The Pit"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-10.webp",
+          "caption": "The Chapel"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-11.webp",
+          "caption": "The Chapel"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-12.webp",
+          "caption": "The Safe / The Jungle"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-13.webp",
+          "caption": "The Pulley Room / The Water Room"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-14.webp",
+          "caption": "The White Rabbit / The Spider / The Treasure Room"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-15.webp",
+          "caption": "The Embalming Room"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-16.webp",
+          "caption": "The Entry Room"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-17.webp",
+          "caption": "The Fortune Teller / The Bat / The Torture Chamber"
+        },
+        {
+          "src": "/lab/1982/case/ftomb/p-18.webp",
+          "caption": "The Stargate"
+        }
+      ],
+      "load": [
+        "כשתי דקות ורבע",
+        "about two and a quarter minutes"
+      ]
+    },
+    "fishy": {
+      "slug": "fishy-business",
+      "drawer": "salamander",
+      "year": "1983",
+      "tag": [
+        "הרפתקת מילים",
+        "text adventure"
+      ],
+      "players": [
+        "שחקן אחד",
+        "1 player"
+      ],
+      "about": {
+        "he": [
+          "הרפתקת מילים מאת ⁨Faint-hearted Franklin⁩, שיצאה ב-⁨Salamander Software⁩ ב-1983. זהו שם עט; השם האמיתי אינו ידוע לנו. ההרפתקה השלישית בסדרת ⁨Dan Diamond⁩: מתחילים בקצה הדרומי של אי חולי קטן, ליד גליל שחור.",
+          "אין צורך לשחק בהרפתקאות הקודמות. הראשונה, ⁨Franklin’s Tomb⁩, נמצאת כאן במדף; השנייה, ⁨Lost in Space⁩, אינה כאן. הקלטת המקורית מארכיון ⁨World of Dragon⁩, בלי שינוי. דפי האיורים מהחוברת המקורית נמצאים בלשונית ״תיק החקירה״. כאן באישורה של ⁨Lucy Parker⁩, ממייסדות ⁨Salamander Software⁩, במייל מ-16.11.2026."
+        ],
+        "en": [
+          "A text adventure by Faint-hearted Franklin, published by Salamander Software in 1983. This is a pseudonym; the real name is unknown to us. The third Dan Diamond adventure: you begin at the south end of a small sandy island, beside a black cylinder.",
+          "You do not need to play the earlier adventures. The first, Franklin’s Tomb, is on this shelf; the second, Lost in Space, is not. The original tape from the World of Dragon archive, unchanged. Illustrations from the original booklet are in The case file tab. Here with permission from Salamander Software co-founder Lucy Parker, by email on 16.11.2026."
+        ]
+      },
+      "icon": [
+        100,
+        60,
+        70
+      ],
+      "case": [
+        {
+          "src": "/lab/1982/case/fishy/p-06.webp",
+          "caption": "The Seat of Power"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-07.webp",
+          "caption": "A Room with a View / Ostea Edulis"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-08.webp",
+          "caption": "The Shrine"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-09.webp",
+          "caption": "Something’s Cooking"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-10.webp",
+          "caption": "Princess Anemone"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-11.webp",
+          "caption": "Princess Anemone"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-12.webp",
+          "caption": "A Giggle of Mermaids / The Clink / Clearly Footwear / The Reading Room"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-13.webp",
+          "caption": "Voulge Practice / Parchment / Sundry Bottles"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-14.webp",
+          "caption": "The Seagas Room / Mysterious Stranger / Light (?) Reading"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-15.webp",
+          "caption": "The Courtyard"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-16.webp",
+          "caption": "The Alchemist’s Workshop / The Magick Circle"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-17.webp",
+          "caption": "The Runic Arch / A Whole Mess of Trouble"
+        },
+        {
+          "src": "/lab/1982/case/fishy/p-18.webp",
+          "caption": "The Royal Apartments"
+        }
+      ],
+      "load": [
+        "כשלוש דקות ורבע",
+        "about three and a quarter minutes"
       ]
     }
   }

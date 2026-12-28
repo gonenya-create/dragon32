@@ -10,6 +10,8 @@
   const ARROWS = { up: 'up', down: 'down', left: 'left', right: 'right' };
   // המקשים של כל משחק, לפי תיבת "איך משחקים" שלו. במשחקי ג'ויסטיק (shelf.js, ‏JOY) החיצים הם הידית ו-Alt הכפתור
   const GAMES = {
+    dtrek: { dir: ARROWS, fire: 'alt', label: ['תנועה', 'IMPULSE'] },
+    sgolf: { dir: ARROWS, fire: 'space', label: ['חבטה', 'HIT'] },
     eggs: { dir: ARROWS, fire: 'space', label: ['רווח', 'SPACE'] },
     blockdown: { dir: { up: 'S', down: 'X', left: 'Z', right: 'C' }, fire: 'space', label: ['רווח', 'SPACE'] },
     dragontet: { dir: ARROWS, fire: 'enter', label: ['ENTER', 'ENTER'] },

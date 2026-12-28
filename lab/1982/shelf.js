@@ -22,6 +22,15 @@
       ['Ciaran Anscomb, 2021', '/lab/1982/tapes/blockdown.html', 'https://www.6809.org.uk/blockdown/']],
     ['dragontet', 'DragonTet', 'DragonTet', 'm',
       ['Salva Kantero, 2025', '/lab/1982/tapes/dragontet-readme.txt', 'https://github.com/salvakantero/Dragontet', '/lab/1982/tapes/dragontet-license.txt']],
+    // Salamander Software: רשות במייל מ-Lucy Parker, ממייסדות החברה, 16.11.2026. הקלטות מהארכיון בלי שינוי.
+    ['dtrek', 'Dragon Trek', 'Dragon Trek', null,
+      ['Salamander Software, 1982', null, null, null, 'salamander']],
+    ['sgolf', 'Golf', 'Golf', null,
+      ['Salamander Software, 1982', null, null, null, 'salamander']],
+    ['ftomb', 'Franklin\'s Tomb', 'Franklin\'s Tomb', null,
+      ['Faint-hearted Franklin · Salamander Software, 1983', null, null, null, 'salamander']],
+    ['fishy', 'Fishy Business', 'Fishy Business', 'a',
+      ['Faint-hearted Franklin · Salamander Software, 1983', null, null, null, 'salamander']],
     // משחקי Ken Kalish: הוא רצה שהמשחקים שלו יהיו זמינים לכולם (L. Curtis Boyle, מייל 24.10.2026). קרדיט מלא, יורד לפי בקשה
     // המשחק הראשון של Ken Kalish: נכתב ב-1981 ויצא ב-1982 (Color Software Services, ובבריטניה Microdeal). אותו מנוע תלת-ממדי כמו Phantom Slayer
     ['escape', 'Escape', 'Escape', 'm',
@@ -238,7 +247,7 @@
       ['Owen Stenseth · freeware, 1987', '/lab/1982/tapes/brickout-license.txt', 'https://github.com/digitalbytes/super-brickout', null, 'mit']]
   ];
   // משחקים שצריכים ג'ויסטיק: כשהקלטת נטענת, החיצים במקלדת הופכים לג'ויסטיק הימני ו-Alt (Option במק) לכפתור שלו
-  const JOY = new Set(['teatime', 'vultures', 'maurice', 'crusader', 'droids', 'starman', 'wizlair', 'chameleon', 'downland', 'king', 'buzzard', 'cavehunter', 'nerble', 'ranger', 'devil', 'dungeon', 'athletyx', 'cuthbert', 'grabber', 'draconian', 'alcatraz', 'cricket', 'digit', 'snaker', 'ninja']);
+  const JOY = new Set(['dtrek', 'teatime', 'vultures', 'maurice', 'crusader', 'droids', 'starman', 'wizlair', 'chameleon', 'downland', 'king', 'buzzard', 'cavehunter', 'nerble', 'ranger', 'devil', 'dungeon', 'athletyx', 'cuthbert', 'grabber', 'draconian', 'alcatraz', 'cricket', 'digit', 'snaker', 'ninja']);
   // ב-Cricket החובט משתמש בג'ויסטיק השמאלי והמגיש בימני (המדריך של Peaksoft): החיצים מזיזים את שניהם יחד.
   // ב-Snaker הימני מכוון (JOYSTK(0)) והשמאלי קובע מהירות (JOYSTK(3)): למעלה מהר, למטה לאט
   // ב-Ninja Warrior (גונן, 9.11: באייפון לא קופץ ולא בועט): בלי [K] המשחק נשאר במצב ג'ויסטיק וקורא את הג'ויסטיק השמאלי
@@ -276,7 +285,8 @@
   window.addEventListener('keydown', e => spaceFire(e, 'keydown'), true);
   window.addEventListener('keyup', e => spaceFire(e, 'keyup'), true);
   function spaceFire(e, type) {
-    if (!window.d32Joy || e.code !== 'Space' || !e.isTrusted) return;
+    // ב-Dragon Trek הרווח הוא מקש רגיל (חזרה מסריקה); Alt ולוח המגע הם כפתור הידית.
+    if (!window.d32Joy || inTape === 'dtrek' || e.code !== 'Space' || !e.isTrusted) return;
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -561,6 +571,99 @@
     codePop(false);
   }
   const HOWTO = {
+    dtrek: {
+      "he": [
+        "הטעינה לוקחת כשתי דקות ורבע. אחרי {CLOAD} מחכים ל-OK ומקלידים {RUN}. בוחרים דרגת קושי מ-[0] עד [9], ואורך משחק [0], [1] או [2]: גלקסיה בגודל 6×6, 8×8 או 10×10. אחרי ההודעה על מספר הפולשים ובסיסי החלל לוחצים מקש.",
+        "זהו משחק בזמן אמת: האירועים נמשכים גם כשחושבים. למעלה המצב הטקטי, ולמטה התאריך, מספר הטילים, הנורות E S U והמיקום בגלקסיה.",
+        "משתמשים בג׳ויסטיק הימני. אצלנו החיצים מזיזים את הידית. במחשב [Alt] ([Option] במק) הוא הכפתור, ובטלפון כפתור התנועה שמתחת למסך. כדי לנוע בתוך האזור מחזיקים את הכפתור ומכוונים בידית. [רווח] נשאר מקש רגיל לחזרה מהסריקה.",
+        "[L] פותח סריקה לטווח ארוך; [רווח] מחזיר. [S] מפעיל מגינים: מקלידים כמות אנרגיה ו-[ENTER]. [W] עובר לאזור אחר: מקלידים את הקואורדינטות ו-[ENTER].",
+        "כשהנורה U מהבהבת באדום, [U] קורא את ההודעה. [D] מציג את מצב הנזק; התיקונים נעשים רק כל עוד המסך הזה פתוח. [H] שולח גשושית לקואורדינטות שהקלדתם. [C] מציג את רשימת הפקודות.",
+        "[1], [2], [3] יורים בנשק אנרגיה לטווח קצר, בינוני וארוך: 500, 1,000 או 1,500 יחידות אנרגיה. [4] משגר טיל שאפשר לכוון בידית; בזמן השיגור לא מכוונים ימינה.",
+        "לעגינה טסים אל בסיס חלל: האנרגיה והטילים מתמלאים. [@] מנתק את העגינה; אחר כך צריך להגדיר שוב את המגינים. [SHIFT]+[*] נוטש את החללית.",
+        "לוחצים בקצרה: מקש שנשאר לחוץ נקרא במשחק גם ככפתור הג׳ויסטיק. לחצתם בטעות [SHIFT]+[0] והאותיות השתנו? לוחצים על הצירוף שוב."
+      ],
+      "en": [
+        "Loading takes about two and a quarter minutes. After {CLOAD}, wait for OK and type {RUN}. Choose difficulty [0] to [9] and game length [0], [1] or [2]: a 6×6, 8×8 or 10×10 galaxy. After the message giving the number of invaders and starbases, press a key.",
+        "This is a real-time game: events continue while you think. The tactical view is at the top; below are the stardate, torpedoes, E S U lamps and galaxy co-ordinates.",
+        "Use the right joystick. Here the arrows move the stick. On a computer [Alt] ([Option] on a Mac) is its button; on a phone use the impulse button below the screen. To move within a quadrant, hold the button and steer. [Space] remains a normal key for returning from the scan.",
+        "[L] opens the long-range scan; [Space] returns. [S] sets shields: type an energy amount and [ENTER]. [W] warps to another quadrant: type its co-ordinates and [ENTER].",
+        "When U flashes red, [U] reads the message. [D] shows damage control; repairs happen only while that screen is open. [H] sends a hyperprobe to the co-ordinates you enter. [C] lists the commands.",
+        "[1], [2], [3] fire energy beams at short, medium and long range: 500, 1,000 or 1,500 energy units. [4] fires a torpedo you can steer with the joystick; do not point the stick right when firing.",
+        "Dock by flying onto a starbase: energy and torpedoes are refilled. [@] undocks; reset your shields afterwards. [SHIFT]+[*] abandons the ship.",
+        "Press keys briefly: a held key is also read as the joystick button. Pressed [SHIFT]+[0] by mistake and changed the letter case? Press the combination again."
+      ]
+    },
+    sgolf: {
+      "he": [
+        "הטעינה לוקחת כשתי דקות. אחרי {CLOAD} מחכים ל-OK ומקלידים {RUN}. בוחרים שחקן אחד או שניים, 9 או 18 גומות, ודרגת יתרון מ-0 עד 24; [H] נותן למחשב לבחור. כשמופיע {PRESS ENTER FOR 1ST HOLE} לוחצים [ENTER].",
+        "מופיע כרטיס הגומה: אורך, תקן חבטות ומדד קושי. [ENTER] נוסף מציג את המסלול. מסלול כחול, שטח מחוספס ירוק ומכשולים צהובים. אדום הוא מחוץ לתחום או בריכה: הכדור אובד, חוזרים לחבוט ונוספת חבטת עונשין.",
+        "החץ האדום למעלה משמאל מראה את כיוון הרוח; ככל שהוא ארוך יותר הרוח חזקה יותר. הקו למטה משמאל מייצג 100 יארד.",
+        "הנקודה המהבהבת היא סימן הכיוון. לחיצה אחת על [↑] מתחילה תנועה רצופה למעלה; [↓] עוצר. לחיצה אחת על [↓] מתחילה תנועה למטה; [↑] עוצר. [רווח] מעביר את ההבהוב לכדור, כדי לראותו ליד מכשול.",
+        "[ENTER] פותח בחירת מחבט: [1] או [2] למחבטי עץ, [3] עד [9] למחבטי ברזל. [0] חוזר למסלול. אם נשאלתם על העוצמה, מקלידים מספר מ-1 עד 10; אפשר גם שבר עשרוני. לחבטה לוחצים [רווח].",
+        "טווחי המחבטים ביארדים: עץ 1: 230; עץ 2: 220 או 210; ברזל 3: 193; 4: 180; 5: 165; 6: 150; 7: 140; 8: 130; 9: 120.",
+        "על משטח הגומה מופיעה תמונה מוגדלת. החץ למעלה משמאל מראה את כיוון השיפוע ואת עוצמתו. לעוצמת הגלגול בוחרים מ-1 עד 30.",
+        "בשחקן אחד הניקוד לפי שיטת Stableford. בשניים משחקים גומה מול גומה; מי שרחוק יותר מהגומה חובט ראשון."
+      ],
+      "en": [
+        "Loading takes about two minutes. After {CLOAD}, wait for OK and type {RUN}. Choose one or two players, 9 or 18 holes and a handicap from 0 to 24; [H] lets the computer choose. At PRESS ENTER FOR 1ST HOLE, press [ENTER].",
+        "The hole card gives length, par and stroke index. Press [ENTER] again for the course. Fairways are blue, rough green and hazards yellow. Red is out of bounds or a pond: the ball is lost, play again with a one-stroke penalty.",
+        "The red arrow at the top left shows wind direction; longer means stronger. The line at the bottom left represents 100 yards.",
+        "The flashing point is the aiming mark. Press [↑] once to move it steadily up; [↓] stops it. Press [↓] once to move down; [↑] stops it. [Space] makes the ball flash instead, to find it beside a hazard.",
+        "[ENTER] opens club selection: [1] or [2] for woods, [3] to [9] for irons. [0] returns to the course. If asked for strength, enter 1 to 10; decimals are allowed. Press [Space] to hit.",
+        "Club distances in yards: 1 wood 230; 2 wood 220 or 210; irons 3: 193; 4: 180; 5: 165; 6: 150; 7: 140; 8: 130; 9: 120.",
+        "On the green you see a larger picture. The top-left arrow shows the direction and strength of the slope. Choose putting strength from 1 to 30.",
+        "One player uses Stableford scoring. Two players use match play; the player farthest from the hole plays first."
+      ]
+    },
+    ftomb: {
+      "he": [
+        "הטעינה לוקחת כשתי דקות ורבע. אחרי {CLOAD} מחכים ל-OK ומקלידים {RUN}.",
+        "אחרי מסכי הפתיחה והסיפור לוחצים [רווח]. תיאור החדר משמאל, רשימת החפצים שלכם מימין, והפקודות למטה.",
+        "מתחילים בחדר עגול עם לפידים, דלת גדולה ומקושטת בצפון, יציאות לדרום, למזרח ולמערב ונר.",
+        "מקלידים פקודה באנגלית של שתי מילים ו-[ENTER], למשל {TAKE CANDLE}. שלוש האותיות הראשונות של כל מילה מספיקות. לתנועה אפשר [N], [S], [E], [W]; את {UP} ואת {DOWN} כותבים במלואן.",
+        "אפשר לשאת עד שישה חפצים. המשחק מכיר כ-50 פעלים וכ-80 שמות עצם; נסו לתאר בפשטות מה אתם רוצים לעשות.",
+        "בלשונית ״תיק החקירה״ נמצאים איורי החדרים מהחוברת המקורית. המחבר כתב שמסתתרים בהם רמזים. לחיצה על תמונה פותחת אותה בגודל מלא.",
+        "שמירה: מקלידים {SAVE GAME} ו-[ENTER]. כשהמשחק מבקש להקליט, לוחצים [רווח] ומחכים ל-OK. השמירה מופיעה ב״הקלטות שלי״ בשם {FTSAV}.",
+        "טעינת שמירה: בתוך המשחק מקלידים {LOAD GAME} ו-[ENTER]. כשהוא מבקש {PRESS CASSETTE PLAY BUTTON}, חוזרים לארון, פותחים ״שלנו ושלכם״ ואז ״הקלטות שלי״, ולוחצים על {FTSAV}. מחכים ל-OK; אין צורך להקליד CLOAD או RUN.",
+        "שתי ההרפתקאות שומרות באותו שם, FTSAV. שמירה חדשה מחליפה את הקודמת, גם אם היא מההרפתקה השנייה. לפני שמירה נוספת אפשר להוריד גיבוי בכפתור ⬇ שלצד הקלטת. הקלידו פקודות לאט, וחכו שהמשחק יסיים לענות לפני הפקודה הבאה."
+      ],
+      "en": [
+        "Loading takes about two and a quarter minutes. After {CLOAD}, wait for OK and type {RUN}.",
+        "After the title screens and story, press [Space]. The room description is on the left, your inventory on the right and commands at the bottom.",
+        "You begin in a circular room with torches, a large ornate door to the north, exits south, east and west, and a candle.",
+        "Type a two-word command in English and [ENTER], for example {TAKE CANDLE}. The first three letters of each word are enough. Move with [N], [S], [E], [W]; write {UP} and {DOWN} in full.",
+        "You can carry up to six things. The game knows about 50 verbs and 80 nouns; try describing simply what you want to do.",
+        "The case file tab contains room illustrations from the original booklet. The author says clues are hidden in them. Click an image to open it at full size.",
+        "Saving: type {SAVE GAME} and [ENTER]. When asked to record, press [Space] and wait for OK. The save appears in My tapes as {FTSAV}.",
+        "Loading a save: in the game type {LOAD GAME} and [ENTER]. At PRESS CASSETTE PLAY BUTTON, go back to the cabinet, open Ours and yours, then My tapes, and click {FTSAV}. Wait for OK; do not type CLOAD or RUN.",
+        "Both adventures save with the same name, FTSAV. A new save replaces the previous one, even if it belongs to the other adventure. Before saving again, you can download a backup with ⬇ beside the tape. Type commands slowly and wait for the game to finish replying before the next command."
+      ]
+    },
+    fishy: {
+      "he": [
+        "הטעינה לוקחת כשלוש דקות ורבע. מקלידים {CLOADM}; המשחק מתחיל לבד כשהטעינה נגמרת.",
+        "אחרי מסכי הפתיחה והסיפור לוחצים [רווח]. תיאור החדר משמאל, רשימת החפצים שלכם מימין, והפקודות למטה.",
+        "מתחילים בקצה הדרומי של אי חולי קטן. לידכם גליל שחור קטן. אפשר להתחיל כאן בלי לשחק בשתי ההרפתקאות הקודמות.",
+        "מקלידים פקודה באנגלית של שתי מילים ו-[ENTER], למשל {TAKE CYLINDER}. שלוש האותיות הראשונות של כל מילה מספיקות. לתנועה אפשר [N], [S], [E], [W]; את {UP} ואת {DOWN} כותבים במלואן.",
+        "אפשר לשאת עד שישה חפצים. המשחק מכיר כ-50 פעלים וכ-80 שמות עצם; נסו לתאר בפשטות מה אתם רוצים לעשות.",
+        "בלשונית ״תיק החקירה״ נמצאים איורי החדרים מהחוברת המקורית. המחבר כתב שמסתתרים בהם רמזים. לחיצה על תמונה פותחת אותה בגודל מלא.",
+        "שמירה: מקלידים {SAVE GAME} ו-[ENTER]. כשהמשחק מבקש להקליט, לוחצים [רווח] ומחכים ל-OK. השמירה מופיעה ב״הקלטות שלי״ בשם {FTSAV}.",
+        "טעינת שמירה: בתוך המשחק מקלידים {LOAD GAME} ו-[ENTER]. כשהוא מבקש {PRESS CASSETTE PLAY BUTTON}, חוזרים לארון, פותחים ״שלנו ושלכם״ ואז ״הקלטות שלי״, ולוחצים על {FTSAV}. מחכים ל-OK; אין צורך להקליד CLOAD או RUN.",
+        "שתי ההרפתקאות שומרות באותו שם, FTSAV. שמירה חדשה מחליפה את הקודמת, גם אם היא מההרפתקה השנייה. לפני שמירה נוספת אפשר להוריד גיבוי בכפתור ⬇ שלצד הקלטת. הקלידו פקודות לאט, וחכו שהמשחק יסיים לענות לפני הפקודה הבאה."
+      ],
+      "en": [
+        "Loading takes about three and a quarter minutes. Type {CLOADM}; the game starts by itself when loading ends.",
+        "After the title screens and story, press [Space]. The room description is on the left, your inventory on the right and commands at the bottom.",
+        "You begin at the south end of a small sandy island, beside a small black cylinder. You can start here without playing the previous two adventures.",
+        "Type a two-word command in English and [ENTER], for example {TAKE CYLINDER}. The first three letters of each word are enough. Move with [N], [S], [E], [W]; write {UP} and {DOWN} in full.",
+        "You can carry up to six things. The game knows about 50 verbs and 80 nouns; try describing simply what you want to do.",
+        "The case file tab contains room illustrations from the original booklet. The author says clues are hidden in them. Click an image to open it at full size.",
+        "Saving: type {SAVE GAME} and [ENTER]. When asked to record, press [Space] and wait for OK. The save appears in My tapes as {FTSAV}.",
+        "Loading a save: in the game type {LOAD GAME} and [ENTER]. At PRESS CASSETTE PLAY BUTTON, go back to the cabinet, open Ours and yours, then My tapes, and click {FTSAV}. Wait for OK; do not type CLOAD or RUN.",
+        "Both adventures save with the same name, FTSAV. A new save replaces the previous one, even if it belongs to the other adventure. Before saving again, you can download a backup with ⬇ beside the tape. Type commands slowly and wait for the game to finish replying before the next command."
+      ]
+    },
+
     // Cave Hunter נבדק במכונה (3.11): המחסנית המקורית, מסכי הפתיחה, המבוך, הג'ויסטיק מכניס את הצייד למבוך, היצורים והזהב.
     // מה המשחק: לפי הדף של L. Curtis Boyle
     cavehunter: {
@@ -1513,6 +1616,11 @@
   const ADVQ = ['כשהטעינה נגמרת המשחק שואל שלוש שאלות: עונים [N] ו-[ENTER], אחר כך [ENTER], ושוב [N] ו-[ENTER].',
     'When loading ends the game asks three questions: answer [N] and [ENTER], then [ENTER], then [N] and [ENTER] again.'];
   const AFTER = {
+    dtrek: ["כשמופיע OK מקלידים {RUN}. בוחרים קושי מ-[0] עד [9], אורך משחק מ-[0] עד [2], ו-[ENTER] אחרי כל תשובה. אחר כך לוחצים מקש.", "When OK appears type {RUN}. Choose difficulty [0] to [9], game length [0] to [2], and [ENTER] after each answer. Then press a key."],
+    sgolf: ["כשמופיע OK מקלידים {RUN}. בוחרים שחקנים, גומות ודרגת יתרון, ו-[ENTER] אחרי כל תשובה.", "When OK appears type {RUN}. Choose players, holes and handicap, and [ENTER] after each answer."],
+    ftomb: ["כשמופיע OK מקלידים {RUN}. אחרי הפתיחה והסיפור לוחצים [רווח].", "When OK appears type {RUN}. After the introduction and story, press [Space]."],
+    fishy: ["המשחק מתחיל לבד. אחרי הפתיחה והסיפור לוחצים [רווח].", "The game starts by itself. After the introduction and story, press [Space]."],
+
     cavehunter: ['המשחק מתחיל לבד. כשמופיע המבוך, החיצים מכניסים את הצייד פנימה.', 'The game starts by itself. When the maze appears, the arrows take the hunter inside.'],
     buzzard: ['אחרי הלוגו מופיע מסך הפתיחה: בוחרים צבע ב-[1], [2] או [3], ועל 1 OR 2 PLAYERS? לוחצים [1].', 'After the logo the title screen appears: pick a colour with [1], [2] or [3], and at 1 OR 2 PLAYERS? press [1].'],
     sanctum: ['אחרי EXEC מופיע מסך הפתיחה: לוחצים מקש, ועל השאלה על משחק שמור לוחצים [N].', 'After EXEC the title screen appears: press a key, and at the question about a saved game press [N].'],
@@ -1581,6 +1689,11 @@
   };
   // מה המשחק, בשורה אחת מתחת לשם (גונן, 25.10: "לא מבינים מה זה המשחק"). השם עצמו נשאר כמו שהמחבר כתב
   const DESC = {
+    dtrek: ["אסטרטגיה בחלל בזמן אמת: מפנים את הגלקסיה מפולשים. בג׳ויסטיק הימני ובמקלדת.", "A real-time space strategy game: clear the galaxy of invaders. Right joystick and keyboard."],
+    sgolf: ["גולף לשחקן אחד או לשניים: מכוונים, בוחרים מחבט ומתחשבים ברוח. במקלדת.", "Golf for one or two players: aim, choose a club and allow for the wind. Keyboard."],
+    ftomb: ["הרפתקת מילים: חוקרים חדרים, אוספים חפצים ופותרים חידות בקבר מסתורי. במקלדת.", "A text adventure: explore rooms, collect objects and solve puzzles in a mysterious tomb. Keyboard."],
+    fishy: ["הרפתקת מילים: מאי חולי קטן יוצאים למסע בעולם תת־ימי. במקלדת.", "A text adventure: from a small sandy island into an underwater world. Keyboard."],
+
     cavehunter: ['מבוך עם יצורים: מביאים את מטילי הזהב מהתחתית אל הכניסה, ובכדורים האדומים מכים את היצורים. בג\'ויסטיק.', 'A maze with creatures: bring the gold bars from the bottom up to the entrance, and use the red pills to knock the creatures out. Joystick.'],
     buzzard: ['רוכבים על ציפור מעופפת ומפילים רוכבי אויב מלמעלה. היה צריך מפתח חומרתי, וכאן המכונה מחברת מפתח וירטואלי. בג\'ויסטיק.', 'Ride a flying bird and knock enemy riders off from above. It needed a hardware dongle, and here the machine plugs in a virtual one. Joystick.'],
     sanctum: ['הרפתקת מילים: בקתה בהרים המושלגים, מנזר ישן, וכוחות של כישוף שחור שצריך להשמיד.', 'A text adventure: a cabin in the snowy mountains, an old monastery, and forces of black magic to destroy.'],
@@ -1825,6 +1938,11 @@
       docs.textContent = EN ? 'his permission' : 'הרשות שלו';
       docs.rel = 'noopener';
       by.append(EN ? 'By ' : 'מאת ', who, ' · ', docs, EN ? ' · removed on request' : ' · יוסר לפי בקשה');
+    } else if (credit[4] === 'salamander') {
+      // אין קישור ציבורי למייל. מציגים את הרשות כטקסט, בלי קישור מלאכותי.
+      const permission = document.createElement('bdi'); permission.textContent = 'Lucy Parker · Salamander Software';
+      by.append(EN ? 'By ' : 'מאת ', who, EN ? ' · with permission from ' : ' · באישורה של ', permission,
+        EN ? ' · removed on request' : ' · יוסר לפי בקשה');
     } else if (credit[4] === 'love') {
       // הרשות במייל מהמחבר (Tim Love, ‏Harry Whitehouse, 29.10.2026). הקישור: הדף שלו על המשחק
       docs.textContent = EN ? 'with his permission' : 'באישורו';
@@ -1923,7 +2041,7 @@
       return steps;
     }
     steps.push(T2('לוחצים על הכפתור האדום, והקלטת נכנסת לרשמקול.', 'Press the red button, and the tape goes into the recorder.'));
-    if (!kind) steps.push(T2('מקלידים {CLOAD} ו-[ENTER]. אחרי כמה שניות מופיע OK.', 'Type {CLOAD} and [ENTER]. After a few seconds OK appears.'), T2('מקלידים {RUN} ו-[ENTER].', 'Type {RUN} and [ENTER].'));
+    if (!kind) steps.push(T2(m.drawer === 'salamander' ? 'מקלידים {CLOAD} ו-[ENTER], ומחכים ל-OK.' : 'מקלידים {CLOAD} ו-[ENTER]. אחרי כמה שניות מופיע OK.', m.drawer === 'salamander' ? 'Type {CLOAD} and [ENTER], and wait for OK.' : 'Type {CLOAD} and [ENTER]. After a few seconds OK appears.'), T2('מקלידים {RUN} ו-[ENTER].', 'Type {RUN} and [ENTER].'));
     else if (kind === 'm') steps.push(T2('מקלידים {CLOADM} ו-[ENTER]. כשמופיע OK, מקלידים {EXEC} ו-[ENTER].', 'Type {CLOADM} and [ENTER]. When OK appears, type {EXEC} and [ENTER].'));
     else steps.push(T2('מקלידים {CLOADM} ו-[ENTER]. קודם מופיע S, ואחר כך F ושם הקלטת.', 'Type {CLOADM} and [ENTER]. First S appears, then F and the tape\'s name.'));
     if (m.load && L2(m.load)) steps.push(T2('הטעינה לוקחת ' + m.load[0] + ', כמו קלטת אמיתית.', 'Loading takes ' + m.load[1] + ', like a real tape.'));
@@ -2233,6 +2351,24 @@
         pane.appendChild(bq);
       }
     });
+    // האיורים מחוברות Salamander המקוריות (גונן, 28.12): הכיתובים נבדקו מול כל תמונה.
+    if (m.case) mk(T2('תיק החקירה', 'The case file'), pane => {
+      const intro = document.createElement('p');
+      intro.textContent = T2('איורי החדרים מתוך החוברת המקורית. המחבר כתב שמסתתרים בהם רמזים. לחצו על תמונה כדי לפתוח אותה בגודל מלא.',
+        'Room illustrations from the original booklet. The author says clues are hidden in them. Click an image to open it at full size.');
+      const pages = document.createElement('div'); pages.className = 'case-pages';
+      for (const page of m.case) {
+        const figure = document.createElement('figure');
+        const link = document.createElement('a'); link.href = page.src; link.target = '_blank'; link.rel = 'noopener';
+        const img = document.createElement('img'); img.src = page.src; img.alt = page.caption; img.loading = 'lazy'; img.decoding = 'async';
+        const caption = document.createElement('figcaption'); caption.dir = 'ltr'; caption.lang = 'en'; caption.textContent = page.caption;
+        link.appendChild(img); figure.append(link, caption); pages.appendChild(figure);
+      }
+      const credit = document.createElement('p'); credit.className = 'case-credit';
+      credit.textContent = T2('איורים מתוך תיק החקירה המקורי של \u2068Salamander Software\u2069, משנת 1983.',
+        'Illustrations from the original Salamander Software case file, 1983.');
+      pane.append(intro, pages, credit);
+    });
     // מפות המערות (17.11): 25 המפות המלאות של רולף מיכלסן, מחבר המשחק, ברשותו הכתובה. לא לשונית רמזים
     if (id === 'digit') mk(T2('מפות המערות', 'Cave maps'), pane => {
       const MAPS = '/lab/1982/dig-it-maps/cave';
@@ -2388,6 +2524,11 @@
 .ic.cv { flex-basis: 24px; width: 24px; height: 32px; margin-inline: 4px; background-size: cover; background-position: center top; image-rendering: auto; }
 .ic { flex: 0 0 32px; width: 32px; height: 24px; border-radius: 4px; background: #2b2a26 no-repeat; image-rendering: pixelated; box-shadow: 0 0 0 1px #00000080; }
 .game-view { margin-top: 8px; border: 2px solid #5a4430; border-radius: 14px; background: linear-gradient(#2b2018, #1f1712); padding: 12px 14px; }
+.case-pages { display: grid; gap: 18px; min-width: 0; }
+.case-pages figure { margin: 0; min-width: 0; }
+.case-pages a { display: block; }
+.case-pages img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.case-pages figcaption, .case-credit { font-size: 13px; line-height: 1.5; color: var(--muted, #b9a98f); overflow-wrap: anywhere; }
 .gv-back { background: none; border: 0; color: var(--accent, #f2d23a); font: inherit; font-size: 15px; padding: 4px 0; cursor: pointer; min-height: 36px; }
 .gv-body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "act" "tabs" "panes"; }
 .gv-head { grid-area: head; min-width: 0; }
@@ -2631,6 +2772,12 @@ body.game-open .shelf > :not(.game-view) { display: none; }
       if (!auto) {
         inTape = id;
         const next = AFTER[id] ? ' ' + T2(...AFTER[id]).replace(/[\[\]{}]/g, '') : '';
+        if (mc === 'data') {
+          status.textContent = EN ? 'The data tape "' + title + '" is in the recorder. Continue with the loading command inside the program.'
+            : 'קלטת הנתונים "' + title + '" ברשמקול. ממשיכים בפקודת הטעינה שבתוך התוכנית.';
+          document.getElementById('canvas')?.focus({ preventScroll: true });
+          return;
+        }
         if (mc === 'save') {
           status.textContent = EN ? 'The saved game "' + title + '" is in the recorder. In the game choose to continue a saved game, and press the keys it asks for. Loading takes up to half a minute.'
             : 'המשחק השמור "' + title + '" ברשמקול. במשחק בוחרים להמשיך משחק שמור, ולוחצים על המקשים שהוא מבקש. הטעינה לוקחת עד חצי דקה.';
@@ -2897,7 +3044,7 @@ body.game-open .shelf > :not(.game-view) { display: none; }
         : kind === 0 ? (EN ? ', BASIC program: CLOAD' : ', תוכנית BASIC: CLOAD') : (EN ? ', data file' : ', קובץ נתונים')));
       b.addEventListener('click', () => {
         gameKeys(null, kind === 2, f.n);
-        if (!f.s) { play(tapeBytes([f]), '/mine.cas', f.n, b, false, false, kind === 2 ? 'mine' : false); return; }
+        if (!f.s) { play(tapeBytes([f]), '/mine.cas', f.n, b, false, false, kind === 2 ? 'mine' : kind === 1 ? 'data' : false); return; }
         // שמירה של משחק (13.11, Tanglewood): המשחק מדליק את המנוע כבר כשלוחצים מקש לפני הטעינה, והקלטת רצה עד שלוחצים ENTER.
         // בקלטת אמיתית לוחצים PLAY רק אחרי המקש. כאן לפני השמירה כ-25 שניות של מבוא, כדי שהקלטת לא תעבור את השמירה לפני הטעינה
         const t = tapeBytes([f]), all = new Uint8Array(LONG + t.length);

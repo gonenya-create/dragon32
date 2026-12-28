@@ -2047,6 +2047,36 @@ if (part('asm')) {
   await ctx.close();
 }
 
+if (part('salamander controls') || ONLY === 'real machine lab') {
+  const p = await browser.newPage({ viewport: { width: 1000, height: 900 } });
+  await p.goto(base.replace(/\/$/, '') + '/en/lab/1982/dragon-trek/');
+  await p.waitForFunction(() => window.d32Ready, null, { timeout: 60000 });
+  await p.waitForTimeout(3000);
+  await p.locator('.gv-go').click();
+  await p.waitForTimeout(500);
+  // בודקים את מקש הרווח דרך המקלדת וה-ROM, עם הג'ויסטיק של המשחק פעיל.
+  // הסריקה במשחק דורשת רווח אמיתי גם כשהרווח משמש ככפתור הידית.
+  await p.evaluate(() => d32Type('10 A$=INKEY$:IF A$<>" " THEN 10\n20 PRINT "SPACE RETURNED":END\nRUN\n'));
+  await p.waitForTimeout(500);
+  await p.focus('#canvas'); await p.keyboard.down('Space'); await p.waitForTimeout(300); await p.keyboard.up('Space');
+  const returned = await p.waitForFunction(() => d32Screen().some(r => r === 'SPACE RETURNED'), null, { timeout: 3000 }).then(() => true, () => false);
+  check('Dragon Trek: a physical Space reaches the keyboard while the right joystick is enabled (return from L scan)',
+    returned && await p.evaluate(() => window.d32Joy), (await p.evaluate(() => d32Screen())).join(' | '));
+  await p.close();
+  const data = await browser.newPage();
+  await data.addInitScript(() => localStorage.setItem('d32-lab-tapes', JSON.stringify([{
+    n: 'FTSAV', b: [[0, ...Array.from('FTSAV   ', c => c.charCodeAt(0)), 1, 0, 255, 0, 0, 0, 0], [1, 1, 2, 3], [255]]
+  }])));
+  await data.goto(base.replace(/\/$/, '') + '/en/lab/1982/');
+  await data.waitForFunction(() => window.d32Ready, null, { timeout: 60000 }); await data.waitForTimeout(3000);
+  await data.evaluate(() => document.querySelector('#mytapes .mytape .tape').click());
+  await data.waitForTimeout(500);
+  const msg = await data.locator('#tape-status').textContent();
+  check('data saves such as FTSAV are loaded from inside the game: the status does not tell the player to type CLOAD or RUN',
+    /data tape/i.test(msg) && /program/i.test(msg) && !/CLOAD|RUN/.test(msg), msg);
+  await data.close();
+}
+
 if (part('real machine lab')) {
   console.log('real machine lab');
   {
@@ -2208,7 +2238,7 @@ if (part('real machine lab')) {
     const r = await p.goto(base.replace(/\/$/, '') + path);
     await p.waitForTimeout(3500);
     check(`${path} loads with the drawn keyboard`, r.status() === 200 && (await p.locator('.kbd .k').count()) > 50 && errs.length === 0, errs.join(' | '));
-    check(`${path} has the tape shelf (75 tapes: 7 BASIC, Dragon Eggs, the Dragon Assembler, Blockdown, DragonTet, Escape, Invaders Revenge, El Diablero, Phantom Slayer, Danger Ranger, Cuthbert in the Jungle, Devil Assault, Starship Chameleon, Dungeon Raid, Athletyx, Alcatraz II, Grabber, Draconian, Hang It!, Death's Head Hole, Champions!, Lionheart, SAS, Ninja Warrior, Tim Love's Cricket, Tea Time, Williamsburg Adventure, Bonka, Vultures, Maurice Minor, Chess, Crusader, Droids, River of Fire, Starman Jones, The Sword and the Sorcerer, The Wizard's Lair, Shenanigans, Sea Search, Trekboer, The Vortex Factor, The King, Downland, Buzzard Bait, Manic Miner, Jet Set Willy, Nerble Force, Black Sanctum, Calixto Island, Cave Hunter, Star Spores, Tanglewood, Dig-It, Dungeons of Daggorath, Snaker, Brickout, Adventureland, Pirate Adventure, Secret Mission, Voodoo Castle, The Count, and Scott Adams' adventures 6–13)`, (await p.locator('#tapes .tape.row').count()) === 75);
+    check(`${path} has the tape shelf (79 tapes: 7 BASIC, Dragon Eggs, the Dragon Assembler, Blockdown, DragonTet, Escape, Invaders Revenge, El Diablero, Phantom Slayer, Danger Ranger, Cuthbert in the Jungle, Devil Assault, Starship Chameleon, Dungeon Raid, Athletyx, Alcatraz II, Grabber, Draconian, Hang It!, Death's Head Hole, Champions!, Lionheart, SAS, Ninja Warrior, Tim Love's Cricket, Tea Time, Dragon Trek, Golf, Franklin's Tomb, Fishy Business, Williamsburg Adventure, Bonka, Vultures, Maurice Minor, Chess, Crusader, Droids, River of Fire, Starman Jones, The Sword and the Sorcerer, The Wizard's Lair, Shenanigans, Sea Search, Trekboer, The Vortex Factor, The King, Downland, Buzzard Bait, Manic Miner, Jet Set Willy, Nerble Force, Black Sanctum, Calixto Island, Cave Hunter, Star Spores, Tanglewood, Dig-It, Dungeons of Daggorath, Snaker, Brickout, Adventureland, Pirate Adventure, Secret Mission, Voodoo Castle, The Count, and Scott Adams' adventures 6–13)`, (await p.locator('#tapes .tape.row').count()) === 79);
     check(`${path} everything starts closed: the cabinet drawers, "what is this machine?", "first try", "what works", "how to edit a line" and the mic box\'s "how does it work?", with no memory of what was opened last time`, await p.evaluate(() =>
       [...document.querySelectorAll('#tapes details.drawer, .info details, details.how')].every(d => !d.open) && document.querySelectorAll('.info > details').length === 4 && document.querySelectorAll('.info .realtape details.rt-how').length === 1
       && /PRINT 2\+3/.test(document.querySelector('.info details.try')?.textContent || '') && ![...document.querySelectorAll('.info > p.note')].some(e => /PRINT 2\+3/.test(e.textContent))
@@ -2230,9 +2260,9 @@ if (part('real machine lab')) {
       kalish: document.querySelector('.cabinet [data-drawer="period"] .drawer-name')?.textContent,
       hughey: document.querySelector('.cabinet [data-drawer="hughey"] .drawer-name')?.textContent,
       icons: [...document.querySelectorAll('.tape.row .ic')].every(i => /shots\/|covers\//.test(i.style.backgroundImage)) }));
-    check(`${path} the cabinet: "Legends" first (The King, Buzzard Bait, Downland), then drawers in time order (Scott Adams 1979–84, Ron Krebs' games 1981, Ken Kalish's games, Mike Hughey's games, Harry Whitehouse's games, John Morrison's games, Bob Withers' adventures, Paul Garner's games, more from the time, the community, ours, tools, my tapes, and type it in at the bottom), the years left to right, rows by year, an icon from each game's screen`,
-      cab.drawers.join() === 'legends,adams,krebs,period,hughey,harry,morrison,withers,garner,more,coco,community,ours,tools,mine,type' && cab.years.map(y => y[0]).join() === '1983–85,1979–84,1981,1982–85,1982–84,1983,1983,1983–85,1984–85,1983–86,1982–87,2021–2025,2026,2026,1983–85' && /Ken Kalish/.test(cab.kalish) && /Mike Hughey/.test(cab.hughey) && cab.years.every(y => y[1] === 'ltr')
-      && cab.rows.adams.join() === 'adventureland,pirate,mission,voodoo,count,odyssey,funhouse,pyramid,ghost,savage1,savage2,golden,claymorgue' && cab.rows.period.join() === 'escape,invrev,diablero,phantom,ranger,cuthbert,devil,chameleon,dungeon,athletyx' && cab.rows.hughey.join() === 'alcatraz,williamsburg,grabber,draconian' && cab.rows.morrison.join() === 'bonka,vultures,maurice,mchess,crusader,droids,riverfire' && cab.rows.garner.join() === 'starman,sword,wizlair' && cab.rows.harry.join() === 'hangit,dhh,champs,lionht,sas' && cab.rows.krebs.join() === 'sanctum,calixto,cavehunter' && cab.rows.legends.join() === 'king,buzzard,downland,manic,jsw' && cab.rows.withers.join() === 'shenan,seasearch,trekboer,vortex' && cab.rows.more.join() === 'ninja,cricket,teatime,spores,nerble,tangle,digit' && cab.rows.coco.join() === 'daggorath,snaker,brickout' && cab.rows.community.join() === 'blockdown,dragontet' && cab.rows.ours.length === 8 && cab.rows.ours[0] === 'eggs' && cab.rows.tools.join() === 'dasm' && cab.icons, JSON.stringify(cab));
+    check(`${path} the cabinet: "Legends" first (The King, Buzzard Bait, Downland), then drawers in time order (Scott Adams 1979–84, Ron Krebs' games 1981, Ken Kalish's games, Mike Hughey's games, Salamander Software, Harry Whitehouse's games, John Morrison's games, Bob Withers' adventures, Paul Garner's games, more from the time, the community, ours, tools, my tapes, and type it in at the bottom), the years left to right, rows by year, an icon from each game's screen`,
+      cab.drawers.join() === 'legends,adams,krebs,period,hughey,salamander,harry,morrison,withers,garner,more,coco,community,ours,tools,mine,type' && cab.years.map(y => y[0]).join() === '1983–85,1979–84,1981,1982–85,1982–84,1982–83,1983,1983,1983–85,1984–85,1983–86,1982–87,2021–2025,2026,2026,1983–85' && /Ken Kalish/.test(cab.kalish) && /Mike Hughey/.test(cab.hughey) && cab.years.every(y => y[1] === 'ltr')
+      && cab.rows.adams.join() === 'adventureland,pirate,mission,voodoo,count,odyssey,funhouse,pyramid,ghost,savage1,savage2,golden,claymorgue' && cab.rows.period.join() === 'escape,invrev,diablero,phantom,ranger,cuthbert,devil,chameleon,dungeon,athletyx' && cab.rows.salamander.join() === 'dtrek,sgolf,ftomb,fishy' && cab.rows.hughey.join() === 'alcatraz,williamsburg,grabber,draconian' && cab.rows.morrison.join() === 'bonka,vultures,maurice,mchess,crusader,droids,riverfire' && cab.rows.garner.join() === 'starman,sword,wizlair' && cab.rows.harry.join() === 'hangit,dhh,champs,lionht,sas' && cab.rows.krebs.join() === 'sanctum,calixto,cavehunter' && cab.rows.legends.join() === 'king,buzzard,downland,manic,jsw' && cab.rows.withers.join() === 'shenan,seasearch,trekboer,vortex' && cab.rows.more.join() === 'ninja,cricket,teatime,spores,nerble,tangle,digit' && cab.rows.coco.join() === 'daggorath,snaker,brickout' && cab.rows.community.join() === 'blockdown,dragontet' && cab.rows.ours.length === 8 && cab.rows.ours[0] === 'eggs' && cab.rows.tools.join() === 'dasm' && cab.icons, JSON.stringify(cab));
     // שני חלקים במדף (גונן, 12.11): בהתחלה רק "משחקים מהתקופה"; "שלנו ושלכם" מראה את השאר. ו-🏠 Dragon 1982 חוזר למסך הראשי
     const parts = await p.evaluate(() => {
       const vis = () => [...document.querySelectorAll('.cabinet .drawer')].filter(d => d.offsetParent).map(d => d.dataset.drawer);
@@ -2240,8 +2270,8 @@ if (part('real machine lab')) {
       const a = vis(); document.querySelector('.part-tabs [data-part="ours"]').click(); const b = vis(); document.querySelector('.part-tabs [data-part="period"]').click();
       return { tabs, a, b, home: document.querySelector('header a.home')?.getAttribute('href') };
     });
-    check(`${path} the shelf has two parts: "games from the period" (64, shown first) and "ours and yours" (community, ours, tools, my tapes, type it in); 🏠 Dragon 1982 goes back to the home screen`,
-      parts.tabs.length === 2 && /64/.test(parts.tabs[0]) && parts.a.length === 11 && parts.a[0] === 'legends' && !parts.a.includes('mine') && parts.b.join() === 'community,ours,tools,mine,type' && parts.home === (path.startsWith('/en') ? '/en/' : '/'), JSON.stringify(parts));
+    check(`${path} the shelf has two parts: "games from the period" (68, shown first) and "ours and yours" (community, ours, tools, my tapes, type it in); 🏠 Dragon 1982 goes back to the home screen`,
+      parts.tabs.length === 2 && /68/.test(parts.tabs[0]) && parts.a.length === 12 && parts.a[0] === 'legends' && !parts.a.includes('mine') && parts.b.join() === 'community,ours,tools,mine,type' && parts.home === (path.startsWith('/en') ? '/en/' : '/'), JSON.stringify(parts));
     // הברכה של Scott Adams במגירה שלו: המילים שלו באנגלית משמאל לימין, עם חתימה; בעברית גם תרגום (28.10)
     const sq = await p.evaluate(() => { const q = document.querySelector('.cabinet [data-drawer="adams"] blockquote.drawer-quote');
       return q && { dir: getComputedStyle(q).direction, t: q.textContent, he: !!document.querySelector('.cabinet [data-drawer="adams"] .drawer-quote-he'), n: document.querySelectorAll('blockquote.drawer-quote').length }; });
@@ -2293,7 +2323,7 @@ if (part('real machine lab')) {
     check(`${path} the Dragon Assembler has a tool page: how to load, commands, first program, videos (small tiles with the lesson's name; a tile opens the player and ✕ closes it, lesson 1 in the page's language, kept on the site), about; no "tried it?" button`,
       tool.tool && tool.tabs.length === 5 && tool.tiles >= 1 && tool.hiddenBefore && !!tool.video && tool.video.ok && tool.video.closes && tool.video.ownPoster && tool.video.shown && tool.video.preload === 'none' && tool.video.src.endsWith((path.startsWith('/en') ? '-en' : '-he') + '.mp4') && tool.cmds === 28 && /STA \$0400/.test(tool.code || '') && !tool.testers, JSON.stringify(tool));
     check(`${path} every game opens its own page beside the machine, at its own address, with the 3 tabs (how to load, how to play, about; + hints in a game we finished), the red button and the credit; "back to the cabinet" returns`,
-      gv.out.length === 75 && gv.out.every(g => g.id === 'dasm' ? (g.open && g.tabs === 5 && g.credit && g.go && g.url.startsWith(pre)) : g.open && g.url.startsWith(pre) && g.url.length > pre.length + 3 && g.tabs === 3 + (['adventureland', 'pirate', 'voodoo', 'mission', 'count', 'odyssey', 'pyramid', 'funhouse', 'ghost', 'golden', 'savage1', 'savage2', 'claymorgue', 'calixto', 'sanctum', 'shenan', 'seasearch', 'trekboer', 'williamsburg', 'vortex', 'diablero', 'sword', 'riverfire', 'daggorath', 'dhh', 'tangle', 'wizlair'].includes(g.id) ? 1 : 0) + (g.id === 'digit' ? 1 : 0) && g.load >= 2 && g.play >= 2 && g.about >= 1 && g.credit && g.go) && gv.after === pre && gv.closed, JSON.stringify(gv.out.filter(g => !(g.open && true && g.load >= 2 && g.play >= 2 && g.about >= 1 && g.credit && g.go)).slice(0, 3)));
+      gv.out.length === 79 && gv.out.every(g => g.id === 'dasm' ? (g.open && g.tabs === 5 && g.credit && g.go && g.url.startsWith(pre)) : g.open && g.url.startsWith(pre) && g.url.length > pre.length + 3 && g.tabs === 3 + (['adventureland', 'pirate', 'voodoo', 'mission', 'count', 'odyssey', 'pyramid', 'funhouse', 'ghost', 'golden', 'savage1', 'savage2', 'claymorgue', 'calixto', 'sanctum', 'shenan', 'seasearch', 'trekboer', 'williamsburg', 'vortex', 'diablero', 'sword', 'riverfire', 'daggorath', 'dhh', 'tangle', 'wizlair'].includes(g.id) ? 1 : 0) + (['digit', 'ftomb', 'fishy'].includes(g.id) ? 1 : 0) && g.load >= 2 && g.play >= 2 && g.about >= 1 && g.credit && g.go) && gv.after === pre && gv.closed, JSON.stringify(gv.out.filter(g => !(g.open && true && g.load >= 2 && g.play >= 2 && g.about >= 1 && g.credit && g.go)).slice(0, 3)));
     // מפות המערות של Dig-It (17.11, ברשות רולף מיכלסן): לשונית עם 25 כפתורים, תמונה אמיתית לכל מערה, קרדיט וקישור, וציטוט בלשונית "על המשחק"
     {
       const dp = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -2313,6 +2343,33 @@ if (part('real machine lab')) {
       check(`${path}dig-it has a Cave maps tab: 25 buttons, real 640px PNGs for cave 1 and 25, a click enlarges the map to full width and closes again, credit with link to Rolf's repo, his quote in About, and no hints tab`,
         dm.tab && dm.n === 25 && /cave01\.png$/.test(dm.first) && /cave25\.png$/.test(dm.last) && dm.w1 === 640 && dm.w2 === 640 && dm.shown > 300 && dm.zoom >= 1000 && dm.zoomClosed && dm.href === 'https://github.com/rolfmichelsen/StoneRaiderII/tree/master/images' && /Rolf Michelsen/.test(dm.credit) && /Rolf Michelsen, 2026/.test(dm.quote) && (path.startsWith('/en') ? /naive belief/.test(dm.quote) : /אמונה תמימה/.test(dm.quote)) && !dm.hints, JSON.stringify(dm));
       await dp.close();
+    }
+    // תיקי החקירה המקוריים: הלשונית, כל 13 הדפים, כיתוב, טעינה עצלה וקישור לתמונה המלאה.
+    for (const [id, slug] of [['ftomb', 'franklins-tomb'], ['fishy', 'fishy-business']]) {
+      const cp = await browser.newPage({ viewport: { width: 390, height: 900 } });
+      await cp.goto(base.replace(/\/$/, '') + path + slug + '/');
+      await cp.waitForTimeout(1500);
+      const cf = await cp.evaluate(async () => {
+        const tabs = [...document.querySelectorAll('.gv-tabs button')];
+        const tab = tabs.find(b => /תיק החקירה|The case file/.test(b.textContent));
+        if (!tab) return { tab: false };
+        tab.click();
+        const pane = document.querySelector('.gv-pane:not([hidden]) .case-pages');
+        if (!pane) return { tab: true, n: 0 };
+        const imgs = [...pane.querySelectorAll('img')];
+        const lazy = imgs.every(i => i.loading === 'lazy');
+        await Promise.all(imgs.map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
+        return { tab: true, n: imgs.length, lazy, loaded: imgs.every(i => i.naturalWidth > 0),
+          links: imgs.every(i => i.closest('a')?.getAttribute('href') === i.getAttribute('src') && i.closest('a').target === '_blank'),
+          captions: imgs.every(i => i.alt.length > 8 && i.closest('figure')?.querySelector('figcaption')?.textContent.includes(i.alt)),
+          first: imgs[0].getAttribute('src'), last: imgs.at(-1).getAttribute('src'),
+          credit: pane.parentElement.textContent, fits: pane.scrollWidth <= pane.clientWidth + 1 };
+      });
+      check(`${path}${slug}/ has all 13 case file pages, captions, full-size links and credit, fitting a phone`,
+        cf.tab && cf.n === 13 && cf.lazy && cf.loaded && cf.links && cf.captions && cf.fits
+        && cf.first === `/lab/1982/case/${id}/p-06.webp` && cf.last === `/lab/1982/case/${id}/p-18.webp`
+        && /Salamander Software/.test(cf.credit) && /1983/.test(cf.credit), JSON.stringify(cf));
+      await cp.close();
     }
     // העטיפה המקורית (30.10): רק במשחק שיש עליו רשות (El Diablero, מארכיון Dragon Data), בלשונית "על המשחק", עם קרדיט וקישור. התמונה נטענת
     const cv = await browser.newPage({ viewport: { width: 1280, height: 900 } });
