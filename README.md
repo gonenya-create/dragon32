@@ -8,7 +8,7 @@ programmer tools and an AI helper. Installable as an app.
 
 - Everything in the app is our own: the BASIC interpreter, the games, the graphics and the texts.
   No original ROM is used.
-- **The Dragon machine** ([/lab/1982](https://dragon1982.com/lab/1982/), being built): our own 16K 6809 BASIC ROM (`rom/`)
+- **The Dragon machine** ([/lab/1982](https://dragon1982.com/lab/1982/)): our own 16K 6809 BASIC ROM (`rom/`)
   running on Ciaran Anscomb's [XRoar](https://www.6809.org.uk/xroar/) emulator (GPL v3, see `lab/1982/SOURCE.md`).
   Its core is translated from the 6502 BASIC that Microsoft released as open source (MIT licence, `rom/mit/`).
   It contains no code from the Dragon ROM.

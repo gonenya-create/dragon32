@@ -22,7 +22,7 @@ who grew up on this machine. Answer the owner in Hebrew, simply. He is not a pro
 ## How it is built
 - Static HTML/CSS/JS, no build step. `index.html` is the full computer.
 - The engine is in `assets/dragon/` (our own BASIC interpreter, graphics, sound, cartridges, tapes).
-- **The Dragon machine** (`lab/1982/`, being built): XRoar (WebAssembly) running our own 6809 BASIC ROM (`rom/`). See `docs/DRAGON-PLAN.md`.
+- **The Dragon machine** (`lab/1982/`): XRoar (WebAssembly) running our own 6809 BASIC ROM (`rom/`). See `docs/DRAGON-PLAN.md`.
 - `api/dragon-ai.js` is one Vercel function: the AI helper (Claude Sonnet 5.5, `ANTHROPIC_API_KEY` in Vercel env only).
 - `sw.js` + `manifest.webmanifest` make it installable and usable offline.
 - Tests: `cd tools && npm test` (full, once before a merge); `ONLY="<part>" node dragon-test.mjs` while working.

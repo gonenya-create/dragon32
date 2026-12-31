@@ -61,7 +61,7 @@ export function createTheater({ root, input, machine, sound, powerOn }) {
     + '<button type="button" class="d32-theater-kbd" aria-pressed="true">' + tr('מקלדת מצוירת', 'Drawn keyboard') + '</button>'
     + '<button type="button" class="d32-theater-click" aria-pressed="true">' + tr('צליל מקשים', 'Key clicks') + '</button>'
     + '<button type="button" class="d32-theater-only">' + tr('מסך בלבד', 'Screen only') + ' ⛶</button>'
-    // מכונת ה-Dragon (בבנייה): XRoar עם ה-BASIC שכתבנו, בדף נפרד
+    // מכונת ה-Dragon: XRoar עם ה-BASIC שכתבנו, בדף נפרד
     // בטלפון רואים רק את 🧪 (אין מקום למילים), ולכן השם גם ב-aria-label
     + '<a class="d32-lab" href="' + (EN ? '/en/lab/1982/' : '/lab/1982/') + '" aria-label="' + tr('מכונת ה-Dragon', 'The Dragon machine') + '"><span aria-hidden="true">🧪</span> <span class="d32-lab-word" aria-hidden="true">' + tr('מכונת ה-Dragon', 'The Dragon machine') + '</span></a>'
     + '<button type="button" class="d32-theater-exit"><span aria-hidden="true">📖</span> ' + tr('מדריך', 'Guide') + '</button>'
