@@ -25,4 +25,4 @@ who grew up on this machine. Answer the owner in Hebrew, simply. He is not a pro
 - **The Dragon machine** (`lab/1982/`): XRoar (WebAssembly) running our own 6809 BASIC ROM (`rom/`). See `docs/DRAGON-PLAN.md`.
 - `api/dragon-ai.js` is one Vercel function: the AI helper (Claude Sonnet 5.5, `ANTHROPIC_API_KEY` in Vercel env only).
 - `sw.js` + `manifest.webmanifest` make it installable and usable offline.
-- Tests: `cd tools && npm test` (full, once before a merge); `ONLY="<part>" node dragon-test.mjs` while working.
+- Tests: while working and before a merge, only the parts that changed: `cd tools && ONLY="<part>" node dragon-test.mjs`. Wording only: look at the pages, no tests. The full `npm test` runs only when many changes have piled up, or once a week, never per change (Gonen, 6.11.2026).
